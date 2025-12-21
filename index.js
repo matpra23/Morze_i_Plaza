@@ -1,3 +1,125 @@
+// ==================== i18n ====================
+
+const translations = {
+    pl: {
+        "page.title": "Morze i Plaża",
+        "common.booking": "Booking: 9.7",
+        "common.phone": "Tel: +48 537 433 347",
+
+        "home.buttons.about": "Informacje",
+        "home.buttons.location": "Lokalizacja",
+        "home.mainHeader": "Apartamenty w Łebie",
+        "home.link.sea": "morze",
+        "home.link.and": " & ",
+        "home.link.beach": "plaza",
+        "home.backToStart": "Powrót na start",
+
+        "about.title": "O nas",
+        "about.intro": "Apartamenty \"morze i plaża\" zlokalizowane są w apartamentowcu oddanym do użytku w 2023r. w bliskiej odległości od pięknej plaży i centrum Łeby z licznymi kawiarenkami i restauracjami, a zarazem miejscu spokojnym i cichym. Dom sąsiaduje z ogólnodostępnym boiskiem Orlik, siłownią na powietrzu oraz skateparkiem.",
+        "about.features.title": "Wyposażenie",
+        "about.features.p1": "Do dyspozycji Gości przygotowaliśmy apartamenty składające się z salonu z aneksem kuchennym, sypialni, łazienki oraz bezpłatny parking. W sypialni znajduje się wygodne małżeńskie łóżko (160cm), a w salonie do spania przeznaczona jest duża, wygodna, rozkładana sofa.",
+        "about.features.p2": "Wyposażenie obejmuje: lodówkę, zmywarkę, płytę indukcyjną, kuchenkę mikrofalową, czajnik, płaski telewizor, bezpłatne Wi-Fi. Apartament zapewnia pościel, ręczniki, suszarkę, wyposażenie kuchni.",
+        "about.locations.title": "Lokalizacje",
+        "about.locations.p1": "Apartament \"morze\" znajduje się na II piętrze i ma taras (12 m2), natomiast apartament \"plaża\" usytuowany jest na parterze i posiada własny, całkiem spory ogródek (100 m2). W obu apartamentach, na tarasach znajdują się zestawy wypoczynkowe.",
+        "about.target.title": "Dla kogo?",
+        "about.target.p1": "Nasze apartamenty są idealne zarówno dla par, jak i dla rodzin z dziećmi.",
+        "about.hosts.title": "",
+        "about.hosts.p1": "Gospodarze lubią nadmorskie klimaty, podróże, narty i rowery oraz dobrą kawę.",
+
+        "location.address": "Ul. Tysiaclecia 6a<br>84-360 Łeba<br>54°45'36.5\"N 17°33'29.0\"E",
+        "location.cityTitle": "Łeba",
+        "location.description": "Łeba jest jedną z większych i najbardziej znanych miejscowości wypoczynkowych w Polsce. Posiada wspaniały mikroklimat i czyste powietrze. Szerokie plaże, bliskość Słowińskiego Parku Narodowego oraz jezior, jak również liczne atrakcje powodują, że Łeba jest nie tylko idealnym miejscem dla rodzinnego wypoczynku, ale także do uprawiania sportów. Piękne okolice oraz szlaki rowerowe i piesze sprzyjają organizowaniu wycieczek i spacerów. Łeba zaprasza również amatorów kitesurfingu, windsurfingu i jazdy konnej.",
+
+        "sea.title": "Apartament morze",
+        "sea.button": "Zobacz Zdjęcia",
+
+        "beach.title": "Apartament plaza",
+        "beach.button": "Zobacz Zdjęcia"
+    },
+    en: {
+        "page.title": "Morze i Plaża",
+        "common.booking": "Booking: 9.7",
+        "common.phone": "Phone: +48 537 433 347",
+
+        "home.buttons.about": "Information",
+        "home.buttons.location": "Location",
+        "home.mainHeader": "Apartments in Łeba",
+        "home.link.sea": "Morze",
+        "home.link.and": " & ",
+        "home.link.beach": "Plaza",
+        "home.backToStart": "Back to start",
+
+        "about.title": "About us",
+        "about.intro": "The \"Morze and Plaza\" apartments are located in a building completed in 2023, close to a beautiful beach and the center of Łeba with many cafes and restaurants, yet in a quiet, peaceful area. The building is next to a public sports field, outdoor gym, and skatepark.",
+        "about.features.title": "Equipment",
+        "about.features.p1": "Guests can enjoy apartments consisting of a living room with kitchenette, bedroom, bathroom and free parking. The bedroom has a comfortable double bed (160 cm), and the living room has a large, comfortable, fold-out sofa.",
+        "about.features.p2": "Equipment includes: fridge, dishwasher, induction hob, microwave, kettle, flat-screen TV, free Wi-Fi. The apartment provides bedding, towels, hairdryer and kitchen equipment.",
+        "about.locations.title": "Locations",
+        "about.locations.p1": "The \"Morze\" apartment is on the 2nd floor and has a terrace (12 m2), while the \"Plaza\" apartment is on the ground floor and has its own spacious garden (100 m2). Both apartments have outdoor furniture on the terrace.",
+        "about.target.title": "For whom?",
+        "about.target.p1": "Our apartments are perfect both for couples and for families with children.",
+        "about.hosts.title": "",
+        "about.hosts.p1": "The hosts enjoy seaside vibes, travelling, skiing, cycling and good coffee.",
+
+        "location.address": "Tysiaclecia 6a St.<br>84-360 Łeba<br>54°45'36.5\"N 17°33'29.0\"E",
+        "location.cityTitle": "Łeba",
+        "location.description": "Łeba is one of the largest and best-known holiday resorts in Poland. It has a great microclimate and clean air. Wide beaches, the proximity of the Słowiński National Park and lakes, as well as many attractions make Łeba ideal for family holidays and sports. Beautiful surroundings and cycling / hiking trails encourage trips and walks. Łeba also welcomes enthusiasts of kitesurfing, windsurfing and horse riding.",
+
+        "sea.title": "Morze apartment",
+        "sea.button": "View photos",
+
+        "beach.title": "Plaza apartment",
+        "beach.button": "View photos"
+    }
+};
+
+let currentLang = localStorage.getItem("lang") || "pl";
+
+function applyTranslations(lang) {
+    currentLang = lang;
+    const elements = document.querySelectorAll("[data-i18n]");
+
+    elements.forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        const translation = translations[lang]?.[key];
+        if (!translation) return;
+
+        if (translation.includes("<br") || translation.includes("<sup")) {
+            el.innerHTML = translation;
+        } else {
+            el.textContent = translation;
+        }
+    });
+
+    document.documentElement.lang = lang;
+    localStorage.setItem("lang", lang);
+    updateLangToggleLabel();          // nowa funkcja
+}
+
+function updateLangToggleLabel() {
+    const btn = document.querySelector("[data-toggle-lang]");
+    if (!btn) return;
+    // pokaż przeciwny język
+    btn.textContent = currentLang === "pl" ? "EN" : "PL";
+}
+
+function initLanguageSwitcher() {
+    const toggleBtn = document.querySelector("[data-toggle-lang]");
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+            const newLang = currentLang === "pl" ? "en" : "pl";
+            applyTranslations(newLang);
+        });
+    }
+
+    applyTranslations(currentLang);
+}
+
+document.addEventListener("DOMContentLoaded", initLanguageSwitcher);
+
+
+// ==================== Twój dotychczasowy kod ====================
+
 const options = {
     accessibility: true,
     prevNextButtons: true,
@@ -48,23 +170,20 @@ const contactInfo = document.querySelector('.contact-info-slider');
 // Listen for slide change
 flkty.on('change', (index) => {
     if (index === 1) {
-        // Remove 'hidden' class on main slide
         contactInfo.classList.remove('hidden');
     } else {
-        // Add 'hidden' class on other slides
         contactInfo.classList.add('hidden');
     }
 
-    // Hide navigation buttons on first and last slides
     const prevButton = document.querySelector('.flickity-prev-next-button.previous');
     const nextButton = document.querySelector('.flickity-prev-next-button.next');
-    
+
     if (index === 0) {
         prevButton.classList.add('hidden');
     } else {
         prevButton.classList.remove('hidden');
     }
-    
+
     if (index === slides.length - 1) {
         nextButton.classList.add('hidden');
     } else {
@@ -87,7 +206,7 @@ document.querySelectorAll('.slide-link').forEach(link => {
 });
 
 // About Section Navigation
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const aboutButton = document.querySelector('.about-button');
     const aboutSection = document.querySelector('.about-section');
     const closeAbout = document.querySelector('.close-about');
@@ -105,19 +224,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    aboutButton.addEventListener('click', function() {
+    aboutButton.addEventListener('click', function () {
         aboutSection.classList.add('active');
         hideNavigation();
     });
 
-    closeAbout.addEventListener('click', function() {
+    closeAbout.addEventListener('click', function () {
         aboutSection.classList.remove('active');
         showNavigation();
     });
 });
 
 // Location Section Navigation
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const locationButton = document.querySelector('.location-button');
     const locationSection = document.querySelector('.location-section');
     const closeLocation = document.querySelector('.close-location');
@@ -135,13 +254,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    locationButton.addEventListener('click', function() {
+    locationButton.addEventListener('click', function () {
         locationSection.classList.add('active');
         hideNavigation();
     });
 
-    closeLocation.addEventListener('click', function() {
+    closeLocation.addEventListener('click', function () {
         locationSection.classList.remove('active');
         showNavigation();
     });
 });
+
+// po załadowaniu DOM uruchom i18n
+document.addEventListener("DOMContentLoaded", initLanguageSwitcher);

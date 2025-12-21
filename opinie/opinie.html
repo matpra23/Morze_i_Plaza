@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -10,34 +10,39 @@
 </head>
 <body>
 
-<button class="back-button" onclick="window.location.href='https://morzeiplaza.com'">Strona główna</button>
+  <!-- HEADER taki jak na stronie głównej -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <nav class="site-header__nav">
+        <!-- przycisk powrotu na stronę główną -->
+        <a href="../index.html" class="nav-link back-link">‹ Back</a>
+      </nav>      
+    </div>
+  </header>
 
-  <div class="info-container">
-    <h3 class="header">Co mówią nasi goście</h3>
-    <h2 class="text">Najnowsze opinie</h2>
-  </div>
+  <!-- Główna treść -->
+  <main class="reviews-page">
+    <section class="info-container">
+      <h3 class="header">Co mówią nasi goście</h3>
+      <h2 class="text">Najnowsze opinie</h2>
+    </section>
 
-  <article class="reviews-grid">
-    <img src="../zdjecia/opinie/opinia1.png" alt="Opinia 1" class="review-img" />
-    <img src="../zdjecia/opinie/opinia2.png" alt="Opinia 2" class="review-img" />
-    <img src="../zdjecia/opinie/opinia3.png" alt="Opinia 3" class="review-img" />
-    <img src="../zdjecia/opinie/opinia4.png" alt="Opinia 4" class="review-img" />
-  </article>
+    <article class="reviews-grid">
+      <img src="../zdjecia/opinie/opinia1.png" alt="Opinia 1" class="review-img" />
+      <img src="../zdjecia/opinie/opinia2.png" alt="Opinia 2" class="review-img" />
+      <img src="../zdjecia/opinie/opinia3.png" alt="Opinia 3" class="review-img" />
+      <img src="../zdjecia/opinie/opinia4.png" alt="Opinia 4" class="review-img" />
+    </article>
+  </main>
 
   <!-- Modal: powiększone zdjęcie z nawigacją -->
   <div class="modal" id="imageModal">
-    <span class="modal-close" id="modalClose">&times;</span>
-
-    <!-- Przycisk poprzednie -->
-    <div class="modal-nav prev" id="prevBtn">&#10094;</div>
-
-    <!-- Obraz powiększony -->
+    <button class="modal-close" id="modalClose" aria-label="Zamknij">&times;</button>
+    <button class="modal-nav prev" id="prevBtn" aria-label="Poprzednie">&#10094;</button>
     <img class="modal-content" id="modalImage" alt="Powiększone zdjęcie" />
-
-    <!-- Przycisk następne -->
-    <div class="modal-nav next" id="nextBtn">&#10095;</div>
+    <button class="modal-nav next" id="nextBtn" aria-label="Następne">&#10095;</button>
   </div>
 
-  <script src="script.js"></script> 
+  <script src="script.js"></script>
 </body>
 </html>

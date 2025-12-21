@@ -8,8 +8,20 @@
   <link rel="stylesheet" href="galerymorze.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="site-header__brand">Morze i Plaża</a>
 
-  <button class="back-button" onclick="window.history.back()">Powrót</button>
+      <nav class="site-header__nav">
+        <!-- przycisk powrotu -->
+          <a href="../index.html"
+          class="nav-link back-button"
+          data-i18n="gallery.back">
+          ‹ Back
+        </a>
+      </nav>
+    </div>
+  </header>
 
   <article class="grid-gallery">
     <img src="morze-zdjecia/kuchnia_apM.webp"     alt="Kuchnia" />
