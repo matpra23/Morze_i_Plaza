@@ -29,7 +29,7 @@ A modern, responsive website showcasing rental apartments in Łeba. The project 
 
 ## Implementation
 
-### Technologies
+### Technologie
 - HTML5
 - CSS3 (Flexbox, Grid, CSS variables)
 - JavaScript
