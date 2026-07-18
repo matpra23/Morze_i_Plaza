@@ -1,0 +1,42 @@
+name: Sync Booking.com Calendars
+
+on:
+  schedule:
+    - cron: '0 */2 * * *' # co 2 godziny
+  workflow_dispatch: # umożliwia manualne uruchomienie z panelu GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-size: '18'
+
+      - name: Run Calendar Sync Script
+        env:
+          ICAL_URL_MORZE: ${{ secrets.ICAL_URL_MORZE }}
+          ICAL_URL_PLAZA: ${{ secrets.ICAL_URL_PLAZA }}
+        run: node scripts/sync-calendar.js
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add opinie/availability.json
+          
+          # Sprawdź, czy są zmiany w pliku availability.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync Booking.com calendars [skip ci]"
+            git push
+          else
+            echo "No changes in availability.json"
+          fi

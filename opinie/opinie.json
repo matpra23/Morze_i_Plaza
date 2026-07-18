@@ -1,0 +1,42 @@
+{
+  "rating": "9.7",
+  "reviewsCount": "48",
+  "reviews": [
+    {
+      "author": "Małgorzata",
+      "country": "PL",
+      "date": "Lipiec 2025",
+      "score": "10",
+      "title": "Wspaniały pobyt, bardzo polecam!",
+      "comment": "Apartament czysty, nowoczesny, bardzo dobrze wyposażony. Super lokalizacja, blisko do plaży i centrum, a jednocześnie cicho. Dzieci zachwycone sąsiednim boiskiem Orlik i skateparkiem.",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Tomasz",
+      "country": "PL",
+      "date": "Czerwiec 2025",
+      "score": "10",
+      "title": "Wyjątkowy standard i bezproblemowy kontakt",
+      "comment": "Wszystko zgodnie z opisem. Bardzo czysto, aneks kuchenny w pełni wyposażony (zmywarka, mikrofala to duży plus). Bardzo miły i pomocny kontakt z gospodarzem. Na pewno wrócimy!",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Anna",
+      "country": "PL",
+      "date": "Sierpień 2025",
+      "score": "9.6",
+      "title": "Świetne miejsce dla rodzin z dziećmi",
+      "comment": "Apartament plaża na parterze z własnym ogródkiem to strzał w dziesiątkę! Dzieci mogły się bezpiecznie bawić na trawie. Bardzo blisko do skateparku i placu zabaw.",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Jan",
+      "country": "PL",
+      "date": "Wrzesień 2025",
+      "score": "10",
+      "title": "Cisza, spokój i wysoki standard",
+      "comment": "Nowy apartamentowiec, świetnie wyciszony. Balkon w apartamencie morze jest bardzo przestronny. Dostępny bezpłatny parking na miejscu to ogromne ułatwienie w Łebie.",
+      "source": "Booking.com"
+    }
+  ]
+}
