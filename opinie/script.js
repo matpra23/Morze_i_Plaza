@@ -274,12 +274,34 @@ document.addEventListener('DOMContentLoaded', () => {
             fpInstance.destroy();
         }
 
+        const disabledDateObjects = disabledDates.map(d => {
+            const date = new Date(d);
+            date.setHours(0, 0, 0, 0);
+            return date;
+        }).sort((a, b) => a - b);
+
         fpInstance = flatpickr(dateRangeInput, {
             mode: "range",
             minDate: "today",
             locale: currentLang === "pl" ? "pl" : "default",
             dateFormat: "Y-m-d",
-            disable: disabledDates.map(dateStr => new Date(dateStr))
+            disable: disabledDateObjects,
+            onChange: function(selectedDates, dateStr, instance) {
+                if (selectedDates.length === 1) {
+                    const start = new Date(selectedDates[0]);
+                    start.setHours(0, 0, 0, 0);
+
+                    // Znajdź pierwszą zablokowaną datę po dacie początkowej
+                    const nextBlocked = disabledDateObjects.find(d => d >= start);
+                    if (nextBlocked) {
+                        instance.set('maxDate', nextBlocked);
+                    } else {
+                        instance.set('maxDate', null);
+                    }
+                } else {
+                    instance.set('maxDate', null);
+                }
+            }
         });
     }
 
