@@ -1,41 +1,400 @@
 {
   "rating": "9.7",
-  "reviewsCount": "48",
   "reviews": [
     {
-      "author": "Jan",
+      "author": "Piotr",
       "country": "PL",
-      "date": "Wrzesień 2025",
+      "date": "2025-09-04T16:07:36.000Z",
       "score": "10",
-      "title": "Cisza, spokój i wysoki standard",
-      "comment": "Nowy apartamentowiec, świetnie wyciszony. Balkon w apartamencie morze jest bardzo przestronny. Dostępny bezpłatny parking na miejscu to ogromne ułatwienie w Łebie.",
+      "title": "Exceptional",
+      "comment": "",
       "source": "Booking.com"
     },
     {
-      "author": "Anna",
+      "author": "Katarzyna",
       "country": "PL",
-      "date": "Sierpień 2025",
-      "score": "9.6",
-      "title": "Świetne miejsce dla rodzin z dziećmi",
-      "comment": "Apartament plaża na parterze z własnym ogródkiem to strzał w dziesiątkę! Dzieci mogły się bezpiecznie bawić na trawie. Bardzo blisko do skateparku i placu zabaw.",
+      "date": "2025-09-01T17:48:18.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
       "source": "Booking.com"
     },
     {
-      "author": "Małgorzata",
+      "author": "Sylwester",
       "country": "PL",
-      "date": "Lipiec 2025",
+      "date": "2025-08-31T09:30:51.000Z",
       "score": "10",
-      "title": "Wspaniały pobyt, bardzo polecam!",
-      "comment": "Apartament czysty, nowoczesny, bardzo dobrze wyposażony. Super lokalizacja, blisko do plaży i centrum, a jednocześnie cicho. Dzieci zachwycone sąsiednim boiskiem Orlik i skateparkiem.",
+      "title": "Udany pobyt",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Kamila",
+      "country": "PL",
+      "date": "2025-08-19T05:32:30.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Kasia",
+      "country": "PL",
+      "date": "2025-08-12T23:02:05.000Z",
+      "score": "10",
+      "title": "Idealny :-)",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Grazsina",
+      "country": "PL",
+      "date": "2025-07-29T16:59:23.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Cislo",
+      "country": "PL",
+      "date": "2025-07-23T11:48:22.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Joanna",
+      "country": "PL",
+      "date": "2025-07-21T06:42:46.000Z",
+      "score": "10",
+      "title": "Łeba na weekend",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Piotr",
+      "country": "PL",
+      "date": "2025-07-13T08:41:07.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Ernest",
+      "country": "PL",
+      "date": "2025-07-10T10:14:04.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Michał",
+      "country": "PL",
+      "date": "2025-07-01T14:13:44.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Aleksandra",
+      "country": "PL",
+      "date": "2025-06-22T20:21:23.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Martyna",
+      "country": "PL",
+      "date": "2025-06-22T11:21:12.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Aneta",
+      "country": "PL",
+      "date": "2025-05-03T19:02:14.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Sylwia",
+      "country": "PL",
+      "date": "2024-09-09T20:13:55.000Z",
+      "score": "9",
+      "title": "Polecam",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Piotr",
+      "country": "PL",
+      "date": "2024-09-05T12:36:01.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Paweł",
+      "country": "PL",
+      "date": "2024-08-30T05:12:01.000Z",
+      "score": "10",
+      "title": "Dobra lokalizacja, super kontakt z Wlascicielem, apartament posiadał wszystko co było nam potrzebne",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Maciej",
+      "country": "PL",
+      "date": "2024-08-29T14:23:59.000Z",
+      "score": "10",
+      "title": "Piękny apartament w idealnym miejscu!",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Arturs",
+      "country": "PL",
+      "date": "2024-08-27T11:02:28.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Dawid",
+      "country": "PL",
+      "date": "2024-08-24T22:38:47.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Monika_1986",
+      "country": "PL",
+      "date": "2024-08-19T14:16:04.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Mirosław",
+      "country": "PL",
+      "date": "2024-08-18T10:12:32.000Z",
+      "score": "10",
+      "title": "Zdecydowanie polecam",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Ewelina",
+      "country": "PL",
+      "date": "2024-08-11T10:37:06.000Z",
+      "score": "10",
+      "title": "Polecam!!",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Magdalena",
+      "country": "PL",
+      "date": "2024-08-02T09:53:46.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Joanna",
+      "country": "PL",
+      "date": "2024-07-21T06:46:42.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Kateryna",
+      "country": "PL",
+      "date": "2024-07-15T04:00:21.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Barbara",
+      "country": "PL",
+      "date": "2024-06-03T10:22:18.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Krzysztof",
+      "country": "PL",
+      "date": "2024-05-06T17:45:39.000Z",
+      "score": "10",
+      "title": "1 dzien",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Milena",
+      "country": "PL",
+      "date": "2024-05-05T05:52:32.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Patrycja",
+      "country": "PL",
+      "date": "2024-05-04T05:53:44.000Z",
+      "score": "10",
+      "title": "Piękny apartament z wyjściem na ogród, super lokalizacja",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Kamila",
+      "country": "PL",
+      "date": "2024-01-05T13:47:12.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
       "source": "Booking.com"
     },
     {
       "author": "Tomasz",
       "country": "PL",
-      "date": "Czerwiec 2025",
+      "date": "2023-09-04T07:06:09.000Z",
       "score": "10",
-      "title": "Wyjątkowy standard i bezproblemowy kontakt",
-      "comment": "Wszystko zgodnie z opisem. Bardzo czysto, aneks kuchenny w pełni wyposażony (zmywarka, mikrofala to duży plus). Bardzo miły i pomocny kontakt z gospodarzem. Na pewno wrócimy!",
+      "title": "Polecam w 100%",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Aljlg",
+      "country": "PL",
+      "date": "2023-08-27T15:29:30.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Rak",
+      "country": "PL",
+      "date": "2023-08-27T07:40:57.000Z",
+      "score": "8",
+      "title": "Rewelacyjny",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Marta",
+      "country": "PL",
+      "date": "2023-08-21T19:11:31.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Rosiak",
+      "country": "PL",
+      "date": "2023-08-21T11:39:01.000Z",
+      "score": "10",
+      "title": "Pobyt z samymi dobrymi wspomnieniami :)",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Izabela",
+      "country": "PL",
+      "date": "2023-08-19T17:54:00.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Monika_1986",
+      "country": "PL",
+      "date": "2023-08-13T18:26:49.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Szymon",
+      "country": "PL",
+      "date": "2023-08-03T20:33:25.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Brylowska",
+      "country": "PL",
+      "date": "2023-07-28T19:15:59.000Z",
+      "score": "10",
+      "title": "Idealne miejsce",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Modzelewski",
+      "country": "PL",
+      "date": "2023-07-24T10:34:57.000Z",
+      "score": "10",
+      "title": "Dzięki dobreji lokalizacji można było odpocząć.",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Arkadiusz",
+      "country": "PL",
+      "date": "2023-07-23T19:19:55.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Adam",
+      "country": "PL",
+      "date": "2023-07-21T19:13:12.000Z",
+      "score": "8",
+      "title": "Very good",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Gość",
+      "country": "PL",
+      "date": "2023-07-21T15:38:37.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
       "source": "Booking.com"
     }
   ]
