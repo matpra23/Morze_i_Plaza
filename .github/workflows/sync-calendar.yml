@@ -1,8 +1,8 @@
-name: Sync Booking.com Calendars
+name: Sync Booking.com Data (Calendars & Reviews)
 
 on:
   schedule:
-    - cron: '0 */2 * * *' # co 2 godziny
+    - cron: '0 */6 * * *' # co 6 godzin
   workflow_dispatch: # umożliwia manualne uruchomienie z panelu GitHub
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-size: '18'
+          node-version: '18'
 
       - name: Run Calendar Sync Script
         env:
@@ -27,16 +27,23 @@ jobs:
           ICAL_URL_PLAZA: ${{ secrets.ICAL_URL_PLAZA }}
         run: node scripts/sync-calendar.js
 
+      - name: Run Reviews Sync Script (Apify)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          BOOKING_URL: ${{ secrets.BOOKING_URL }}
+          APIFY_TASK_ID: ${{ secrets.APIFY_TASK_ID }}
+        run: node scripts/sync-reviews.js
+
       - name: Commit and Push Changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add opinie/availability.json
+          git add opinie/availability.json opinie/opinie.json
           
-          # Sprawdź, czy są zmiany w pliku availability.json
+          # Sprawdź, czy są zmiany w plikach JSON
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-sync Booking.com calendars [skip ci]"
+            git commit -m "chore: auto-sync Booking.com calendars & reviews [skip ci]"
             git push
           else
-            echo "No changes in availability.json"
+            echo "No changes in JSON files."
           fi
