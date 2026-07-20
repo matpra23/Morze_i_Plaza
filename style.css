@@ -603,6 +603,63 @@ body {
   padding: 0 5px;
 }
 
+/* ===== ADDRESS BLOCK & OPEN MAPS BUTTON ===== */
+.address-block {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.open-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  margin-bottom: 16px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.open-maps-btn:hover {
+  background: linear-gradient(135deg, #003b95 0%, #00224f 100%);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 59, 149, 0.55);
+}
+
+.open-maps-btn .maps-pin-icon {
+  stroke: #ff4d4d;
+  transition: stroke 0.3s ease, transform 0.3s ease;
+}
+
+.open-maps-btn:hover .maps-pin-icon {
+  stroke: #ffffff;
+  transform: scale(1.18);
+}
+
+.parking-note {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffda79;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  text-align: center;
+  opacity: 0.98;
+  letter-spacing: 0.01em;
+}
+
 .close-about,
 .close-location {
   position: absolute;

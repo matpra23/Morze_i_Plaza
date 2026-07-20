@@ -29,6 +29,8 @@ const translations = {
         "about.hosts.p1": "Gospodarze lubią nadmorskie klimaty, podróże, narty i rowery oraz dobrą kawę.",
 
         "location.address": "Ul. Tysiaclecia 6a<br>84-360 Łeba<br>54°45'36.5\"N 17°33'29.0\"E",
+        "location.openMaps": "Otwórz w Mapach Google",
+        "location.parkingNote": "Wjazd na parking od ulicy Tysiąclecia",
         "location.cityTitle": "Łeba",
         "location.description": "Łeba jest jedną z większych i najbardziej znanych miejscowości wypoczynkowych w Polsce. Posiada wspaniały mikroklimat i czyste powietrze. Szerokie plaże, bliskość Słowińskiego Parku Narodowego oraz jezior, jak również liczne atrakcje powodują, że Łeba jest nie tylko idealnym miejscem dla rodzinnego wypoczynku, ale także do uprawiania sportów. Piękne okolice oraz szlaki rowerowe i piesze sprzyjają organizowaniu wycieczek i spacerów. Łeba zaprasza również amatorów kitesurfingu, windsurfingu i jazdy konnej.",
 
@@ -81,6 +83,8 @@ const translations = {
         "about.hosts.p1": "The hosts enjoy seaside vibes, travelling, skiing, cycling and good coffee.",
 
         "location.address": "Tysiaclecia 6a St.<br>84-360 Łeba<br>54°45'36.5\"N 17°33'29.0\"E",
+        "location.openMaps": "Open in Google Maps",
+        "location.parkingNote": "Parking entrance from Tysiąclecia Street",
         "location.cityTitle": "Łeba",
         "location.description": "Łeba is one of the largest and best-known holiday resorts in Poland. It has a great microclimate and clean air. Wide beaches, the proximity of the Słowiński National Park and lakes, as well as many attractions make Łeba ideal for family holidays and sports. Beautiful surroundings and cycling / hiking trails encourage trips and walks. Łeba also welcomes enthusiasts of kitesurfing, windsurfings and horse riding.",
 
