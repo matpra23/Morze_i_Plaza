@@ -138,6 +138,16 @@ async function main() {
             rating = (totalScore / validScoresCount).toFixed(1);
         }
 
+        // Sort newest first
+        function parseDateToTimestamp(dateStr) {
+            if (!dateStr) return 0;
+            const parsed = Date.parse(dateStr);
+            if (!isNaN(parsed)) return parsed;
+            const yearMatch = String(dateStr).match(/\b(20\d\d)\b/);
+            return yearMatch ? parseInt(yearMatch[1], 10) : 0;
+        }
+        reviews.sort((a, b) => parseDateToTimestamp(b.date) - parseDateToTimestamp(a.date));
+
         const updatedData = {
             rating: rating,
             reviews: reviews.length > 0 ? reviews : existingData.reviews

@@ -158,6 +158,41 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+    function parseDateToTimestamp(dateStr) {
+        if (!dateStr) return 0;
+        const parsed = Date.parse(dateStr);
+        if (!isNaN(parsed)) return parsed;
+
+        const monthMap = {
+            'stycze': 1, 'jan': 1,
+            'luty': 2, 'feb': 2,
+            'marze': 3, 'mar': 3,
+            'kwiet': 4, 'apr': 4,
+            'maj': 5, 'may': 5,
+            'czerwiec': 6, 'czerw': 6, 'jun': 6,
+            'lipiec': 7, 'lip': 7, 'jul': 7,
+            'sierp': 8, 'aug': 8,
+            'wrze': 9, 'sep': 9,
+            'paź': 10, 'paz': 10, 'oct': 10,
+            'list': 11, 'nov': 11,
+            'grud': 12, 'dec': 12
+        };
+
+        const str = dateStr.toLowerCase();
+        const yearMatch = str.match(/\b(20\d\d)\b/);
+        const year = yearMatch ? parseInt(yearMatch[1], 10) : 2025;
+
+        let month = 1;
+        for (const key in monthMap) {
+            if (str.includes(key)) {
+                month = monthMap[key];
+                break;
+            }
+        }
+
+        return new Date(year, month - 1, 1).getTime();
+    }
+
     function renderReviews(reviews) {
         if (!reviewsContainer) return;
         reviewsContainer.innerHTML = '';
@@ -167,7 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        reviews.forEach(r => {
+        // Sort newest first
+        const sortedReviews = [...reviews].sort((a, b) => parseDateToTimestamp(b.date) - parseDateToTimestamp(a.date));
+
+        sortedReviews.forEach(r => {
             const card = document.createElement('div');
             card.className = 'review-card';
             card.innerHTML = `

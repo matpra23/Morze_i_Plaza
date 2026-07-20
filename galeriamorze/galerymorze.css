@@ -19,7 +19,10 @@
   box-sizing: border-box;
 }
 
-html { height: 100%; }
+html {
+  height: 100%;
+  background-color: #0b1118;
+}
 
 body {
   min-height: 100%;
@@ -31,19 +34,24 @@ body {
   font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-y: auto;
   overflow-x: hidden;
+  background-color: #0b1118;
 }
 
-/* Tło rozmyte */
+/* Tło rozmyte bez jasnych krawędzi na brzegach */
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
   background:
     linear-gradient(var(--overlay-color), var(--overlay-color)),
     url("../zdjecia/webp/2.webp"),
     url("../zdjecia/glowna/2.png") center/cover no-repeat;
   filter: blur(10px);
   z-index: -1;
+  transform: scale(1.08);
 }
 
 /* ===== HEADER JAK NA STRONIE GŁÓWNEJ ===== */
