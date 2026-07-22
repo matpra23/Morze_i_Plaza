@@ -378,24 +378,6 @@
       "title": "Superb",
       "comment": "",
       "source": "Booking.com"
-    },
-    {
-      "author": "Adam",
-      "country": "PL",
-      "date": "2023-07-21T19:13:12.000Z",
-      "score": "8",
-      "title": "Very good",
-      "comment": "",
-      "source": "Booking.com"
-    },
-    {
-      "author": "Gość",
-      "country": "PL",
-      "date": "2023-07-21T15:38:37.000Z",
-      "score": "10",
-      "title": "Exceptional",
-      "comment": "",
-      "source": "Booking.com"
     }
   ]
 }
