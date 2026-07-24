@@ -2,6 +2,15 @@
   "rating": "9.7",
   "reviews": [
     {
+      "author": "Renata",
+      "country": "PL",
+      "date": "2026-07-24T07:09:50.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
       "author": "Piotr",
       "country": "PL",
       "date": "2025-09-04T16:07:36.000Z",
