@@ -67,7 +67,7 @@ async function main() {
     const jsonPath = path.join(__dirname, '../opinie/opinie.json');
 
     // Read existing file as fallback
-    let existingData = { rating: "9.7", reviews: [] };
+    let existingData = { rating: "9.8", reviews: [] };
     if (fs.existsSync(jsonPath)) {
         try {
             existingData = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
@@ -102,8 +102,7 @@ async function main() {
         console.log(`Received ${rawItems.length} items from Apify.`);
 
         const reviews = [];
-        let totalScore = 0;
-        let validScoresCount = 0;
+        let apifyHotelRating = null;
 
         for (const item of rawItems) {
             // Map Apify items fields
@@ -113,6 +112,15 @@ async function main() {
             const score = item.reviewScore || item.score || item.rating || "10";
             const title = item.reviewTitle || item.title || "";
             const comment = item.reviewText || item.positiveText || item.comment || item.text || "";
+
+            // Check if Apify actor returned the overall hotel score/rating in this item
+            const possibleHotelRating = item.hotelRating || item.hotelScore || item.overallScore || item.aggregateRating || item.overallRating;
+            if (possibleHotelRating && !apifyHotelRating) {
+                const parsed = parseFloat(String(possibleHotelRating).replace(',', '.'));
+                if (!isNaN(parsed) && parsed > 0 && parsed <= 10) {
+                    apifyHotelRating = parsed.toFixed(1);
+                }
+            }
 
             if (comment || title) {
                 reviews.push({
@@ -124,18 +132,18 @@ async function main() {
                     comment: String(comment).trim(),
                     source: "Booking.com"
                 });
-
-                const parsedScore = parseFloat(score);
-                if (!isNaN(parsedScore)) {
-                    totalScore += parsedScore;
-                    validScoresCount++;
-                }
             }
         }
 
-        let rating = existingData.rating || "9.7";
-        if (validScoresCount > 0) {
-            rating = (totalScore / validScoresCount).toFixed(1);
+        // Determine final rating:
+        // 1. If Apify returned an official hotel score, use it.
+        // 2. Otherwise, preserve the existing rating from opinie.json (so manual edits to 9.8 won't be overwritten by a 30-review average).
+        let rating = existingData.rating || "9.8";
+        if (apifyHotelRating) {
+            console.log(`Using official hotel rating from Apify dataset: ${apifyHotelRating}`);
+            rating = apifyHotelRating;
+        } else {
+            console.log(`Apify did not return hotel rating. Preserving existing rating: ${rating}`);
         }
 
         // Sort newest first
