@@ -111,7 +111,24 @@ async function main() {
             const date = item.reviewDate || item.date || "";
             const score = item.reviewScore || item.score || item.rating || "10";
             const title = item.reviewTitle || item.title || "";
-            const comment = item.reviewText || item.positiveText || item.comment || item.text || "";
+            // Build a clean, multi-line comment from pros, cons and review text
+            const reviewText = item.reviewText || item.comment || item.text || "";
+            const pros = item.pros || item.positiveText || "";
+            const cons = item.cons || item.negativeText || "";
+
+            let commentParts = [];
+            if (reviewText) {
+                commentParts.push(reviewText.trim());
+            }
+            if (pros) {
+                const cleanPros = pros.trim();
+                commentParts.push(cleanPros.startsWith('+') ? cleanPros : `+ ${cleanPros}`);
+            }
+            if (cons) {
+                const cleanCons = cons.trim();
+                commentParts.push(cleanCons.startsWith('-') ? cleanCons : `- ${cleanCons}`);
+            }
+            const comment = commentParts.join("\n\n");
 
             // Check if Apify actor returned the overall hotel score/rating in this item
             const possibleHotelRating = item.hotelRating || item.hotelScore || item.overallScore || item.aggregateRating || item.overallRating;
@@ -122,14 +139,14 @@ async function main() {
                 }
             }
 
-            if (comment || title) {
+            if (comment.trim() || title.trim()) {
                 reviews.push({
                     author: String(author).trim(),
                     country: String(country).toUpperCase().substring(0, 2),
                     date: String(date).trim(),
                     score: String(score).trim(),
                     title: String(title).trim(),
-                    comment: String(comment).trim(),
+                    comment: comment.trim(),
                     source: "Booking.com"
                 });
             }

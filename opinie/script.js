@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="review-card__score">${r.score}</div>
                 </div>
                 <h4 class="review-card__title">${escapeHtml(r.title)}</h4>
-                <p class="review-card__comment">${escapeHtml(r.comment)}</p>
+                ${r.comment ? `<p class="review-card__comment">${escapeHtml(r.comment)}</p>` : ''}
                 <div class="review-card__source">${escapeHtml(r.source || 'Booking.com')}</div>
             `;
             reviewsContainer.appendChild(card);
