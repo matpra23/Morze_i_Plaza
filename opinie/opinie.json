@@ -1,6 +1,15 @@
 {
-  "rating": "9.8",
+  "rating": "9.7",
   "reviews": [
+    {
+      "author": "Marcin",
+      "country": "PL",
+      "date": "2026-08-06T21:51:45.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
     {
       "author": "Małgorzata",
       "country": "PL",
