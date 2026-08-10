@@ -112,6 +112,7 @@ async function main() {
             const score = item.reviewScore || item.score || item.rating || "10";
             const title = item.reviewTitle || item.title || "";
             // Build a clean, multi-line comment from pros, cons and review text
+            const rawComment = item.reviewText || item.comment || item.text || "";
             const reviewText = item.reviewText || item.comment || item.text || "";
             const pros = item.pros || item.positiveText || "";
             const cons = item.cons || item.negativeText || "";
@@ -163,6 +164,26 @@ async function main() {
             console.log(`Apify did not return hotel rating. Preserving existing rating: ${rating}`);
         }
 
+        // Merge new reviews with existing reviews based on unique key (author + date + score)
+        const allReviewsMap = new Map();
+
+        // 1. Add existing reviews from opinie.json
+        if (existingData && Array.isArray(existingData.reviews)) {
+            for (const r of existingData.reviews) {
+                const key = `${r.author}_${r.date}_${r.score}`;
+                allReviewsMap.set(key, r);
+            }
+        }
+
+        // 2. Add newly scraped reviews (overwriting existing duplicate keys to get updated comments if any)
+        for (const r of reviews) {
+            const key = `${r.author}_${r.date}_${r.score}`;
+            allReviewsMap.set(key, r);
+        }
+
+        // 3. Convert back to array
+        const mergedReviews = Array.from(allReviewsMap.values());
+
         // Sort newest first
         function parseDateToTimestamp(dateStr) {
             if (!dateStr) return 0;
@@ -171,11 +192,11 @@ async function main() {
             const yearMatch = String(dateStr).match(/\b(20\d\d)\b/);
             return yearMatch ? parseInt(yearMatch[1], 10) : 0;
         }
-        reviews.sort((a, b) => parseDateToTimestamp(b.date) - parseDateToTimestamp(a.date));
+        mergedReviews.sort((a, b) => parseDateToTimestamp(b.date) - parseDateToTimestamp(a.date));
 
         const updatedData = {
             rating: rating,
-            reviews: reviews.length > 0 ? reviews : existingData.reviews
+            reviews: mergedReviews
         };
 
         fs.writeFileSync(jsonPath, JSON.stringify(updatedData, null, 2), 'utf8');
