@@ -2,6 +2,33 @@
   "rating": "9.6",
   "reviews": [
     {
+      "author": "Katarzyna",
+      "country": "PL",
+      "date": "2026-08-19T11:30:28.000Z",
+      "score": "8",
+      "title": "Very good",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Miłosz",
+      "country": "PL",
+      "date": "2026-08-13T06:23:13.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
+      "author": "Marcin",
+      "country": "PL",
+      "date": "2026-08-06T21:51:45.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
       "author": "Małgorzata",
       "country": "PL",
       "date": "2026-08-01T13:29:10.000Z",
