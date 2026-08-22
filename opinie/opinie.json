@@ -2,6 +2,15 @@
   "rating": "9.6",
   "reviews": [
     {
+      "author": "Kamil1313",
+      "country": "PL",
+      "date": "2026-08-21T19:08:38.000Z",
+      "score": "10",
+      "title": "Exceptional",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
       "author": "Katarzyna",
       "country": "PL",
       "date": "2026-08-19T11:30:28.000Z",
