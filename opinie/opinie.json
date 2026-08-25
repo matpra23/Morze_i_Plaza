@@ -2,6 +2,15 @@
   "rating": "9.6",
   "reviews": [
     {
+      "author": "Iwona",
+      "country": "PL",
+      "date": "2026-08-24T22:03:21.000Z",
+      "score": "9",
+      "title": "Superb",
+      "comment": "",
+      "source": "Booking.com"
+    },
+    {
       "author": "Kamil1313",
       "country": "PL",
       "date": "2026-08-21T19:08:38.000Z",
