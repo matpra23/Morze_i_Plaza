@@ -116,7 +116,7 @@ website-apartamenty/
   - `app/`: klon tego repo; `gh` na serwerze zalogowany jako `matpra23`.
 - Cloudflare Tunnel zarządzany z panelu Cloudflare: Public Hostname `morzeiplaza.com` i `www.morzeiplaza.com` -> `http://morzeiplaza-web:80`.
 - Lokalny `.env` (w `.gitignore`): `HOME_SERVER_HOST`, `HOME_SERVER_SSH_USER`, `HOME_SERVER_SSH_PASSWORD`, `CLOUDFLARE_TUNNEL_TOKEN`. `tmp/` jest wykluczony lokalnie w `.git/info/exclude`.
-- Lokalny klon powstał z serwera: remote `server` = `ssh://user@192.168.100.5/DATA/AppData/morzeiplaza/app` (upstream `main` -> `server/main`), remote `origin` = `https://github.com/matpra23/Morze_i_Plaza.git`. Konto `gh` na komputerze dev (`office-worker-sbs`) nie ma dostępu do repo (`E0-T3`).
+- Lokalny klon na komputerze dev: `origin` = `https://matpra23@github.com/matpra23/Morze_i_Plaza.git`, upstream `main` -> `origin/main`. Aktywnym kontem `gh` jest `office-worker-sbs` (inne projekty), a `matpra23` jest zalogowany w `gh` jako drugie konto. Repo ma własny helper poświadczeń (`git config --local`): `credential.https://github.com.helper` = `""`, a potem `!f() { test "$1" = get && echo username=matpra23 && echo "password=$(gh auth token -u matpra23)"; }; f`. Globalny helper (GCM `manager`) nie ma poświadczeń `matpra23`, a `gh auth git-credential` daje token tylko aktywnego konta (`E0-T3`).
 
 ## Wdrożenie
 
@@ -132,3 +132,4 @@ website-apartamenty/
 3. Wszystko w repo poza wpisami w `.dockerignore` (`.git`, `.github`, `.gitignore`, `README.md`, `Dockerfile`, `docs`) jest publicznie serwowane przez nginx.
 4. Commity synchronizacji mają `[skip ci]`, dlatego deploy ma osobny trigger `workflow_run` (`E0-D2`).
 5. Na serwerze nie edytuj plików w `app/`, bo `git pull --ff-only` w deployu się wtedy zatrzyma.
+6. Na komputerze dev push działa przez token `matpra23` z `gh auth token -u matpra23`. Wylogowanie `matpra23` z `gh` zepsuje push i fetch; przełączanie aktywnego konta `gh` na nie nie wpływa.
