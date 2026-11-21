@@ -1,0 +1,19 @@
+# Backlog: morzeiplaza.com
+
+Jeden kanoniczny backlog projektu. Decyzje dotyczące wielu obszarów są też w indeksie w `README.md`, decyzje obszaru w `docs/decyzje/`.
+
+## Decyzje projektu
+
+| ID | Typ | Nazwa / User Story | Kryteria Akceptacji | Priorytet MoSCoW | Wycena | Zależy od | Status | Uwagi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1 | Decyzja | Jak wdrażać zmiany na serwer domowy (CI/CD)? | Self-hosted runner GitHub Actions na serwerze; push na `main` -> `git pull --ff-only` + `docker compose up -d --build web` | — | — | — | DONE | Powód: runner łączy się z GitHubem sam, bez otwierania portów i SSH przez tunel; repo prywatne, więc brak ryzyka uruchamiania kodu z forków. Kto, kiedy: użytkownik, 2026-11-21, „github actions jest spoko” (odpowiedź na opcje A runner na serwerze / B GHCR + Watchtower; rekomendowana A). Odrzucone: B (obraz budowany w GitHub Actions, wysyłany do GHCR i pobierany przez Watchtower), bo dokłada rejestr, token do GHCR i opóźnienie zależne od interwału Watchtowera. |
+
+## E0 Prace bieżące
+
+| ID | Typ | Nazwa / User Story | Kryteria Akceptacji | Priorytet MoSCoW | Wycena | Zależy od | Status | Uwagi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E0-D1 | Decyzja | Gdzie trzymać token tunelu Cloudflare na serwerze? | W `/DATA/AppData/morzeiplaza/.env` (chmod 600) jako `TUNNEL_TOKEN`, nie w `docker-compose.yml` | — | — | — | DONE | Powód: `docker-compose.yml` ma uprawnienia 644 (czytelny dla wszystkich), `.env` ma 600. Kto, kiedy: decyzja techniczna Claude, 2026-11-21. Odrzucone: token wprost w `command` compose (stan zastany), bo plik jest czytelny dla wszystkich. |
+| E0-D2 | Decyzja | Jak wdrażać nowe dane z synchronizacji Booking.com, skoro jej commity mają `[skip ci]`? | `deploy.yml` ma trigger `workflow_run` po workflow „Sync Booking.com Data (Calendars & Reviews)”, tylko gdy conclusion = `success` | — | — | D1 | DONE | Powód: JSON-y z `opinie/` są wbudowane w obraz (`index.js` robi `fetch('opinie/availability.json')` i `fetch('opinie/opinie.json')`), a commit z `[skip ci]` nie uruchamia triggera push. Kto, kiedy: decyzja techniczna Claude, 2026-11-21. Odrzucone: usunięcie `[skip ci]` z workflow synchronizacji, bo to zmiana istniejącego workflow bez potrzeby. |
+| E0-T1 | Zadanie | Naprawa tunelu Cloudflare | `https://morzeiplaza.com/` i `https://www.morzeiplaza.com/` zwracają 200 | — | — | E0-D1 | DONE | Zrobiono: compose miał UUID tunelu zamiast tokenu; token przeniesiony do `.env` (E0-D1); usunięte 2 zatrzymane kontenery `docker run` z sieci `bridge`. Potwierdzono: 2026-11-21 22:37 obie domeny zwracają 200. Uważać na: pułapki 1 i 2 w `README.md` (token `eyJ...`, sieć `web_isolated`). |
+| E0-T2 | Zadanie | CI/CD wdrożeń na serwer domowy (D1) | Push na `main` i ręczne uruchomienie wdrażają nową wersję strony; deploy startuje też po udanej synchronizacji Booking.com (E0-D2) | — | — | D1, E0-D2 | DONE | Zrobiono: runner `homeserver` jako usługa systemd, `user` w grupie `docker`, commity `37cfa20` (Dockerfile, .dockerignore, deploy.yml) i `0ae4a74` (`docs` w `.dockerignore`). Potwierdzono: run `44957856425` success; po wdrożeniu `https://morzeiplaza.com/CNAME` zwraca 404 (plik usunięty w `a72ffb1`), czyli działa nowy obraz. Uważać na: ścieżka `workflow_run` po synchronizacji nie była testowana (wymaga uruchomienia sync, który woła Apify). |
+| E0-T3 | Zadanie | Lokalny klon z dostępem do GitHub | `git ls-remote origin` działa z komputera dev | — | — | — | BLOKER | Zrobiono: klon z serwera (remote `server`), `origin` ustawiony na `https://github.com/matpra23/Morze_i_Plaza.git`; konto gh `office-worker-sbs` nie ma dostępu („could not read Username”). Czekamy na: użytkownik, decyzja o dostępie tego komputera do prywatnego repo `matpra23/Morze_i_Plaza` (zaproszenie `office-worker-sbs` albo logowanie `matpra23` w gh), od 2026-11-21. |

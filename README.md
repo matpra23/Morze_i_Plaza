@@ -2,6 +2,28 @@
 
 [Visit the Website](https://morzeiplaza.com/)
 
+## Decyzje wspólne
+
+Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [backlogu](docs/backlog.md).
+
+- `D1`: zmiany wdrażamy przez self-hosted runner GitHub Actions na serwerze domowym (push na `main` -> `git pull --ff-only` + `docker compose up -d --build web`).
+
+Karty decyzji:
+
+- [wdrozenie](docs/decyzje/wdrozenie.md): czytaj, gdy zmieniasz hosting, tunel Cloudflare, Docker, compose albo CI/CD.
+
+## Gdzie co jest
+
+| Ścieżka | Zawartość |
+| --- | --- |
+| `docs/backlog.md` | Bieżący backlog (epik `E0 Prace bieżące`): zadania, status z dowodami, decyzje z powodami, blokery |
+| `docs/decyzje/` | Karty decyzji (indeks wyżej) |
+| `INSTRUKCJA_PODPIECIA.md` | Podpięcie Apify i iCal z Booking.com (sekrety GitHub Actions) |
+| `.github/workflows/sync-calendar.yml` | Synchronizacja kalendarzy i opinii z Booking.com co 6 h; commituje `opinie/availability.json` i `opinie/opinie.json` z `[skip ci]` |
+| `.github/workflows/deploy.yml` | Wdrożenie na serwer domowy (sekcja „Wdrożenie”) |
+| `scripts/` | `sync-calendar.js`, `sync-reviews.js` (wołane przez workflow synchronizacji) |
+| `Dockerfile`, `.dockerignore` | Obraz `nginx:alpine` ze stroną |
+
 ## Overview
 A modern, responsive website showcasing rental apartments in Łeba. The project includes an interactive landing page with a photo carousel and dedicated galleries for each apartment.
 
@@ -83,3 +105,30 @@ website-apartamenty/
 - Support for modern browsers
 - Fallbacks for older browser versions
 - Responsive across all screen sizes and resolutions
+
+## Hosting i dostęp
+
+- Serwer domowy: Ubuntu 26.04.1 LTS z CasaOS, IP `192.168.100.5`, Docker 29.5.3, compose 2.40.3.
+- Dostęp: `ssh user@192.168.100.5`, klucz `~/.ssh/homeserver` (na komputerze dev); hasło w lokalnym `.env` jako `HOME_SERVER_SSH_PASSWORD`. Użytkownik `user` jest w grupach `sudo` i `docker`.
+- Układ na serwerze, w `/DATA/AppData/morzeiplaza/`:
+  - `docker-compose.yml` (poza repo, właściciel root): usługa `web` (build `./app`, `nginx:alpine`, kontener `morzeiplaza-web`, port 80 tylko w sieci) i usługa `cloudflared` (kontener `cloudflared-tunnel`, `tunnel --no-autoupdate run`, token ze zmiennej `TUNNEL_TOKEN`); obie w sieci `web_isolated`.
+  - `.env` (chmod 600): `TUNNEL_TOKEN`.
+  - `app/`: klon tego repo; `gh` na serwerze zalogowany jako `matpra23`.
+- Cloudflare Tunnel zarządzany z panelu Cloudflare: Public Hostname `morzeiplaza.com` i `www.morzeiplaza.com` -> `http://morzeiplaza-web:80`.
+- Lokalny `.env` (w `.gitignore`): `HOME_SERVER_HOST`, `HOME_SERVER_SSH_USER`, `HOME_SERVER_SSH_PASSWORD`, `CLOUDFLARE_TUNNEL_TOKEN`. `tmp/` jest wykluczony lokalnie w `.git/info/exclude`.
+- Lokalny klon powstał z serwera: remote `server` = `ssh://user@192.168.100.5/DATA/AppData/morzeiplaza/app` (upstream `main` -> `server/main`), remote `origin` = `https://github.com/matpra23/Morze_i_Plaza.git`. Konto `gh` na komputerze dev (`office-worker-sbs`) nie ma dostępu do repo (`E0-T3`).
+
+## Wdrożenie
+
+- Self-hosted runner GitHub Actions `homeserver` (v2.338.2, `~/actions-runner` na serwerze, usługa systemd `actions.runner.matpra23-Morze_i_Plaza.homeserver`, enabled).
+- Workflow `.github/workflows/deploy.yml` startuje przy pushu na `main`, po workflow „Sync Booking.com Data (Calendars & Reviews)” (`workflow_run`, tylko conclusion `success`) i ręcznie. Kroki w `/DATA/AppData/morzeiplaza`: `git -C app pull --ff-only`, `docker compose up -d --build web`, potem `curl` na `https://morzeiplaza.com/`.
+- Ręczne wdrożenie: `gh workflow run deploy.yml` albo na serwerze te same dwie komendy w `/DATA/AppData/morzeiplaza`.
+- Push na `main` wdraża stronę. Commit tylko dokumentacji kończ `[skip ci]`.
+
+## Pułapki
+
+1. Token tunelu to długi ciąg `eyJ...`, a nie UUID tunelu. UUID w `--token` daje „Provided Tunnel token is not valid” i restart w pętli.
+2. `cloudflared` musi być w sieci `web_isolated`. Uruchomiony osobnym `docker run` w domyślnej sieci `bridge` nie widzi `morzeiplaza-web` („lookup morzeiplaza-web ... no such host”, strona 530).
+3. Wszystko w repo poza wpisami w `.dockerignore` (`.git`, `.github`, `.gitignore`, `README.md`, `Dockerfile`, `docs`) jest publicznie serwowane przez nginx.
+4. Commity synchronizacji mają `[skip ci]`, dlatego deploy ma osobny trigger `workflow_run` (`E0-D2`).
+5. Na serwerze nie edytuj plików w `app/`, bo `git pull --ff-only` w deployu się wtedy zatrzyma.
