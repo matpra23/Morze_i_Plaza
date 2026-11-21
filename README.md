@@ -122,8 +122,20 @@ website-apartamenty/
 
 - Self-hosted runner GitHub Actions `homeserver` (v2.338.2, `~/actions-runner` na serwerze, usługa systemd `actions.runner.matpra23-Morze_i_Plaza.homeserver`, enabled).
 - Workflow `.github/workflows/deploy.yml` startuje przy pushu na `main`, po workflow „Sync Booking.com Data (Calendars & Reviews)” (`workflow_run`, tylko conclusion `success`) i ręcznie. Kroki w `/DATA/AppData/morzeiplaza`: `git -C app pull --ff-only`, `docker compose up -d --build web`, potem `curl` na `https://morzeiplaza.com/`.
-- Ręczne wdrożenie: `gh workflow run deploy.yml` albo na serwerze te same dwie komendy w `/DATA/AppData/morzeiplaza`.
-- Push na `main` wdraża stronę. Commit tylko dokumentacji kończ `[skip ci]`.
+- Ręczne wdrożenie: w lokalnym folderze `GH_TOKEN=$(gh auth token -u matpra23) gh workflow run deploy.yml` albo na serwerze te same dwie komendy w `/DATA/AppData/morzeiplaza`.
+- Z pushów wdraża tylko push na `main` (także merge PR na GitHubie). Push na inną gałąź i commit z `[skip ci]` niczego nie wdrażają. Commit tylko dokumentacji kończ `[skip ci]`.
+- Komendy `gh` w lokalnym folderze wymagają prefiksu `GH_TOKEN=$(gh auth token -u matpra23)`, bo aktywne konto `office-worker-sbs` dostaje `HTTP 404` na tym repo.
+
+## Zatrzymanie i wznowienie strony
+
+Strona działa 24/7: compose ma `restart: unless-stopped`, a usługi `docker` i runnera są `enabled`, więc po restarcie serwera wstaje sama. Kontener zatrzymany ręcznie zostaje zatrzymany także po restarcie serwera.
+
+| Cel | Zatrzymanie | Wznowienie |
+| --- | --- | --- |
+| Zdjąć stronę z internetu (kontener `web` dalej działa) | na serwerze: `cd /DATA/AppData/morzeiplaza && docker compose stop cloudflared` | `cd /DATA/AppData/morzeiplaza && docker compose start cloudflared` |
+| Zatrzymać wszystko | na serwerze: `cd /DATA/AppData/morzeiplaza && docker compose stop`; w lokalnym folderze: `GH_TOKEN=$(gh auth token -u matpra23) gh workflow disable deploy.yml` | w lokalnym folderze: `GH_TOKEN=$(gh auth token -u matpra23) gh workflow enable deploy.yml`; na serwerze: `cd /DATA/AppData/morzeiplaza && docker compose start` |
+
+Deploy nie cofa zatrzymania `cloudflared`, bo `docker compose up -d --build web` go nie uruchamia.
 
 ## Pułapki
 
@@ -133,3 +145,4 @@ website-apartamenty/
 4. Commity synchronizacji mają `[skip ci]`, dlatego deploy ma osobny trigger `workflow_run` (`E0-D2`).
 5. Na serwerze nie edytuj plików w `app/`, bo `git pull --ff-only` w deployu się wtedy zatrzyma.
 6. Na komputerze dev push działa przez token `matpra23` z `gh auth token -u matpra23`. Wylogowanie `matpra23` z `gh` zepsuje push i fetch; przełączanie aktywnego konta `gh` na nie nie wpływa.
+7. Samo `docker compose stop web` cofnie najbliższy deploy (push na `main` albo synchronizacja co 6 h przez `workflow_run`), bo deploy robi `docker compose up -d --build web`. Do zatrzymania użyj tabeli z sekcji „Zatrzymanie i wznowienie strony”.
