@@ -1,0 +1,65 @@
+---
+import { langs, localePath, t, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  class?: string;
+}
+const { lang, page, class: className } = Astro.props;
+---
+
+<ul class:list={['lang-switch', className]} aria-label={t(lang)('nav.lang')}>
+  {langs.map((l) => (
+    <li>
+      <a
+        href={localePath(l, page)}
+        hreflang={l}
+        lang={l}
+        aria-current={l === lang ? 'true' : undefined}
+        data-keep-hash
+      >
+        {l.toUpperCase()}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 2px;
+    list-style: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: rgba(245, 245, 247, 0.8);
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+
+  a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+  }
+
+  a[aria-current='true'] {
+    background: var(--text);
+    color: #1d1d1f;
+  }
+</style>

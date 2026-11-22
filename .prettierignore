@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+tmp/
+scripts/
+docs/
+public/
+opinie/*.json
+package-lock.json
+*.md
+.github/

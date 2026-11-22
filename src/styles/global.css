@@ -1,0 +1,220 @@
+:root {
+  --bg: #111a25;
+  --text: #f5f5f7;
+  --text-soft: rgba(255, 255, 255, 0.9);
+  --muted: #a0a0ab;
+  --glass: rgba(22, 22, 23, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --panel: rgba(30, 30, 35, 0.92);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --cta: #003b95;
+  --cta-dark: #00224f;
+  --cta-hover: #004dc2;
+  --sea: 8 8 148;
+  --beach: 2 59 42;
+  --accent-warm: #ffda79;
+  --header-h: 56px;
+  --bar-h: 64px;
+  --radius: 12px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.serif-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(24px, 5vw, 55px);
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.display-title {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 55px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  line-height: 1.15;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--cta) 0%, var(--cta-dark) 100%);
+  box-shadow: 0 4px 12px rgba(0, 59, 149, 0.4);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s var(--ease);
+}
+
+.btn-cta:hover {
+  background: linear-gradient(135deg, var(--cta-hover) 0%, var(--cta) 100%);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #fff;
+  border-radius: var(--radius);
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.btn-ghost:hover {
+  background: #ffffffc5;
+  color: #000;
+}
+
+/* Modale (natywny <dialog>) */
+.modal {
+  width: min(600px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  overflow: auto;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.modal[open] {
+  animation: modal-in 0.25s var(--ease);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.modal__body {
+  position: relative;
+  padding: 40px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  transition: background-color 0.2s var(--ease);
+}
+
+.modal__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.modal h2 {
+  margin: 0 48px 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 26px;
+}
+
+.modal h3 {
+  margin: 24px 0 8px;
+  font-size: 19px;
+}
+
+.modal p {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .modal__body {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

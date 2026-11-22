@@ -1,0 +1,122 @@
+---
+import reviews from '../../opinie/opinie.json';
+import { localePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<div class="badge">
+  <a
+    class="badge__link"
+    href={localePath(lang, 'opinie/')}
+    aria-label={tr('badge.reviews', { score: reviews.rating })}
+  >
+    <span class="badge__logo">Booking.com</span>
+    <span class="badge__score">{reviews.rating}</span>
+    <span class="badge__label">{tr('badge.exceptional')}</span>
+  </a>
+  <button type="button" class="badge__btn" data-open="booking-dialog">
+    {tr('nav.book')}
+  </button>
+</div>
+
+<style>
+  .badge {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius);
+    background: var(--cta);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .badge__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .badge__link:hover {
+    background: var(--cta-hover);
+  }
+
+  .badge__logo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .badge__score {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: 6px 6px 6px 0;
+    background: #fff;
+    color: var(--cta);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .badge__label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .badge__btn {
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    .badge__link {
+      gap: 8px;
+      min-width: 0;
+      padding: 8px;
+    }
+
+    .badge__label {
+      overflow: hidden;
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .badge {
+      right: 0;
+      bottom: 0;
+      left: 0;
+      justify-content: space-between;
+      height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+      padding: 0 16px env(safe-area-inset-bottom) 8px;
+      border-radius: 0;
+    }
+
+    .badge__btn {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 22px;
+      background: #fff;
+      color: var(--cta);
+      font-weight: 700;
+    }
+  }
+</style>

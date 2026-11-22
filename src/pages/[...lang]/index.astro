@@ -1,0 +1,12 @@
+---
+import HomeCarousel from '../../components/HomeCarousel.astro';
+import Base from '../../layouts/Base.astro';
+import { langPaths, t, toLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+---
+
+<Base lang={lang} page="" title={t(lang)('meta.title.home')}>
+  <HomeCarousel lang={lang} />
+</Base>

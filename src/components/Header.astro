@@ -1,0 +1,285 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { contact } from '../data/contact';
+import { localePath, t, type Lang, type Page } from '../i18n';
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const tr = t(lang);
+const home = localePath(lang);
+const links = [
+  { href: `${home}#morze`, label: tr('nav.sea') },
+  { href: `${home}#plaza`, label: tr('nav.beach') },
+  { dialog: 'about-dialog', label: tr('nav.about') },
+  { dialog: 'location-dialog', label: tr('nav.location') },
+  { href: localePath(lang, 'opinie/'), label: tr('nav.reviews') },
+];
+---
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href={home} aria-label={tr('nav.home')}>
+      <Image src={logo} alt="" width={64} height={64} class="brand__logo" loading="eager" />
+      <span>{tr('brand')}</span>
+    </a>
+
+    <nav class="nav" aria-label={tr('nav.main')}>
+      {links.map((l) =>
+        l.dialog ? (
+          <button type="button" class="nav-link" data-open={l.dialog}>
+            {l.label}
+          </button>
+        ) : (
+          <a
+            class="nav-link"
+            href={l.href}
+            aria-current={l.href === localePath(lang, page) && page ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ),
+      )}
+    </nav>
+
+    <div class="actions">
+      <LangSwitch lang={lang} page={page} class="lang--header" />
+      <a
+        class="icon-link fb--header"
+        href={contact.facebook}
+        target="_blank"
+        rel="noopener"
+        aria-label={tr('nav.facebook')}
+      >
+        <Icon name="facebook" size={20} />
+      </a>
+      <button type="button" class="btn-cta book--header" data-open="booking-dialog">
+        {tr('nav.book')}
+      </button>
+      <button
+        type="button"
+        class="icon-link menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={tr('nav.menu')}
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label={tr('nav.main')}>
+      {links.map((l) =>
+        l.dialog ? (
+          <button type="button" class="mobile-link" data-open={l.dialog}>
+            {l.label}
+          </button>
+        ) : (
+          <a class="mobile-link" href={l.href}>
+            {l.label}
+          </a>
+        ),
+      )}
+      <a class="mobile-link" href={contact.facebook} target="_blank" rel="noopener">
+        <Icon name="facebook" size={20} />
+        Facebook
+      </a>
+    </nav>
+    <LangSwitch lang={lang} page={page} class="lang--menu" />
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(Boolean(menu.hidden)));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a, button')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    background: var(--glass);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1200px;
+    height: var(--header-h);
+    margin: 0 auto;
+    padding: 0 24px;
+    font-size: 13px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand :global(.brand__logo) {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 18px;
+    background: none;
+    font-size: 13px;
+    text-decoration: none;
+    color: rgba(245, 245, 247, 0.85);
+    transition:
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text);
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .icon-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .book--header {
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .mobile-menu {
+    padding: 8px 16px 20px;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 8px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: none;
+    font-size: 16px;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .mobile-menu :global(.lang--menu) {
+    width: fit-content;
+    margin-top: 16px;
+  }
+
+  .mobile-menu :global(.lang--menu a) {
+    min-width: 48px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 960px) {
+    .nav,
+    .fb--header {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+  }
+
+  @media (min-width: 961px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .inner {
+      padding: 0 8px 0 16px;
+    }
+
+    .book--header {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .actions :global(.lang--header) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,314 @@
+---
+import { contact } from '../data/contact';
+import { t, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  defaultApt?: 'morze' | 'plaza' | undefined;
+}
+const { lang, defaultApt = 'morze' } = Astro.props;
+const tr = t(lang);
+const strings = {
+  lang,
+  email: contact.email,
+  subject: tr('mail.subject'),
+  body: tr('mail.body'),
+  noMessage: tr('mail.noMessage'),
+  apts: { morze: tr('apt.sea.name'), plaza: tr('apt.beach.name') },
+};
+---
+
+<dialog id="booking-dialog" class="modal booking" aria-labelledby="booking-title">
+  <div class="modal__body">
+    <button type="button" class="modal__close" data-close aria-label={tr('common.close')}>
+      <Icon name="x" />
+    </button>
+    <h2 id="booking-title">{tr('booking.modal.title')}</h2>
+    <p class="subtitle">{tr('booking.modal.subtitle')}</p>
+
+    <form class="form" data-strings={JSON.stringify(strings)} novalidate>
+      <label class="field">
+        <span>{tr('booking.form.apartment')}</span>
+        <select name="apartment">
+          <option value="morze" selected={defaultApt === 'morze'}>
+            {tr('booking.form.optMorze')}
+          </option>
+          <option value="plaza" selected={defaultApt === 'plaza'}>
+            {tr('booking.form.optPlaza')}
+          </option>
+        </select>
+      </label>
+
+      <div class="field">
+        <label for="booking-dates">{tr('booking.form.dates')}</label>
+        <input
+          id="booking-dates"
+          name="dates"
+          type="text"
+          readonly
+          placeholder={tr('booking.form.datesPlaceholder')}
+          aria-describedby="booking-dates-error"
+        />
+        <p id="booking-dates-error" class="error" hidden>
+          {tr('booking.form.datesError')}
+        </p>
+      </div>
+
+      <label class="field">
+        <span>{tr('booking.form.guests')}</span>
+        <select name="guests">
+          {[1, 2, 3, 4].map((n) => (
+            <option selected={n === 2}>{n}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="field">
+        <span>{tr('booking.form.name')}</span>
+        <input name="name" type="text" autocomplete="name" required maxlength="100" />
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>{tr('booking.form.email')}</span>
+          <input name="email" type="email" autocomplete="email" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span>{tr('booking.form.phone')}</span>
+          <input name="phone" type="tel" autocomplete="tel" required maxlength="30" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>{tr('booking.form.message')}</span>
+        <textarea name="message" rows="3" maxlength="1000"></textarea>
+      </label>
+
+      <button type="submit" class="btn-cta submit">
+        {tr('booking.form.submit')}
+      </button>
+      <p class="note">{tr('booking.form.note')}</p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  import type { Instance } from 'flatpickr/dist/types/instance';
+  import availability from '../../opinie/availability.json';
+  import { isDayDisabled, toIsoDay } from '../lib/booking-dates';
+
+  interface Strings {
+    lang: 'pl' | 'en' | 'de';
+    email: string;
+    subject: string;
+    body: string;
+    noMessage: string;
+    apts: Record<'morze' | 'plaza', string>;
+  }
+
+  const dialog = document.getElementById('booking-dialog') as HTMLDialogElement;
+  const form = dialog.querySelector('form') as HTMLFormElement;
+  const strings = JSON.parse(form.dataset.strings ?? '{}') as Strings;
+  const aptSelect = form.elements.namedItem('apartment') as HTMLSelectElement;
+  const dateInput = form.elements.namedItem('dates') as HTMLInputElement;
+  const dateError = document.getElementById('booking-dates-error') as HTMLElement;
+
+  let fp: Instance | undefined;
+  let selected: string[] = [];
+  const booked = () => new Set(availability[aptSelect.value as 'morze' | 'plaza']);
+
+  async function loadLocale() {
+    if (strings.lang === 'pl') return (await import('flatpickr/dist/l10n/pl.js')).Polish;
+    if (strings.lang === 'de') return (await import('flatpickr/dist/l10n/de.js')).German;
+    return undefined;
+  }
+
+  async function setupCalendar() {
+    if (fp) return;
+    const [{ default: flatpickr }, locale] = await Promise.all([
+      import('flatpickr'),
+      loadLocale(),
+      import('flatpickr/dist/flatpickr.min.css'),
+      import('flatpickr/dist/themes/dark.css'),
+    ]);
+    fp = flatpickr(dateInput, {
+      mode: 'range',
+      minDate: 'today',
+      dateFormat: 'd.m.Y',
+      static: true,
+      disableMobile: true,
+      ...(locale ? { locale } : {}),
+      disable: [
+        (date: Date) => {
+          const day = toIsoDay(date);
+          if (selected.length === 2 && day === selected[1]) return false;
+          return isDayDisabled(day, booked(), selected.length === 1 ? selected[0] : undefined);
+        },
+      ],
+      onChange(dates, _str, instance) {
+        selected = dates.map(toIsoDay);
+        dateError.hidden = true;
+        instance.redraw();
+      },
+    });
+  }
+
+  dialog.addEventListener('opening', (e) => {
+    const apt = (e as CustomEvent<DOMStringMap>).detail.apt;
+    if (apt === 'morze' || apt === 'plaza') aptSelect.value = apt;
+    void setupCalendar();
+  });
+
+  aptSelect.addEventListener('change', () => {
+    selected = [];
+    fp?.clear();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const [checkIn, checkOut] = selected;
+    const datesOk = checkIn !== undefined && checkOut !== undefined && checkIn < checkOut;
+    dateError.hidden = datesOk;
+    if (!datesOk) {
+      dateInput.focus();
+      return;
+    }
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? '').trim();
+    const vars: Record<string, string> = {
+      apt: strings.apts[aptSelect.value as 'morze' | 'plaza'],
+      checkIn,
+      checkOut,
+      guests: value('guests'),
+      name: value('name'),
+      email: value('email'),
+      phone: value('phone'),
+      message: value('message') || strings.noMessage,
+    };
+    const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
+    window.location.href = `mailto:${strings.email}?subject=${encodeURIComponent(fill(strings.subject))}&body=${encodeURIComponent(fill(strings.body))}`;
+    dialog.close();
+  });
+</script>
+
+<style>
+  .booking {
+    width: min(520px, calc(100% - 32px));
+  }
+
+  .booking .modal__body {
+    padding: 30px;
+  }
+
+  .booking h2 {
+    margin-bottom: 4px;
+    padding: 0;
+    border: 0;
+    font-size: 22px;
+  }
+
+  .subtitle {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field > span,
+  .field > label {
+    color: #c9c9d4;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    transition:
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--cta-hover);
+    box-shadow: 0 0 0 3px rgba(0, 77, 194, 0.35);
+  }
+
+  input[readonly] {
+    cursor: pointer;
+  }
+
+  option {
+    background: #1e1e23;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .error {
+    margin: 0;
+    color: #ff8a8a;
+    font-size: 13px;
+  }
+
+  .submit {
+    margin-top: 6px;
+    width: 100%;
+  }
+
+  .note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .booking :global(.flatpickr-wrapper) {
+    width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    .booking .modal__body {
+      padding: 24px 16px;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

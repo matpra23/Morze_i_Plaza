@@ -1,0 +1,14 @@
+---
+import Gallery from '../../components/Gallery.astro';
+import { apartments } from '../../data/apartments';
+import Base from '../../layouts/Base.astro';
+import { langPaths, t, toLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const apt = apartments[1]!;
+---
+
+<Base lang={lang} page="plaza/" title={t(lang)('meta.title.beach')} defaultApt="plaza">
+  <Gallery lang={lang} apt={apt} />
+</Base>

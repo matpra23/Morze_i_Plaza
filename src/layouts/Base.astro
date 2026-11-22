@@ -1,0 +1,74 @@
+---
+import { Font, getImage } from 'astro:assets';
+import '../styles/global.css';
+import ogSource from '../assets/hero/morze.webp';
+import BookingBadge from '../components/BookingBadge.astro';
+import BookingModal from '../components/BookingModal.astro';
+import Header from '../components/Header.astro';
+import InfoDialogs from '../components/InfoDialogs.astro';
+import { langs, localePath, t, type Lang, type Page } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  defaultApt?: 'morze' | 'plaza';
+}
+const { lang, page, title, defaultApt } = Astro.props;
+const tr = t(lang);
+const abs = (l: Lang) => new URL(localePath(l, page), Astro.site).href;
+const ogImage = await getImage({ src: ogSource, width: 1024, format: 'jpg' });
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={tr('meta.description')} />
+    <link rel="canonical" href={abs(lang)} />
+    {langs.map((l) => (
+      <link rel="alternate" hreflang={l} href={abs(l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={abs('pl')} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#111a25" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={tr('meta.description')} />
+    <meta property="og:url" content={abs(lang)} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-serif" />
+  </head>
+  <body>
+    <Header lang={lang} page={page} />
+    <main>
+      <slot />
+    </main>
+    <BookingBadge lang={lang} />
+    <InfoDialogs lang={lang} />
+    <BookingModal lang={lang} defaultApt={defaultApt} />
+
+    <script>
+      document.addEventListener('click', (e) => {
+        const target = e.target as Element;
+        const opener = target.closest<HTMLElement>('[data-open]');
+        if (opener) {
+          const dialog = document.getElementById(opener.dataset.open ?? '');
+          if (dialog instanceof HTMLDialogElement) {
+            dialog.dispatchEvent(new CustomEvent('opening', { detail: { ...opener.dataset } }));
+            dialog.showModal();
+          }
+          return;
+        }
+        if (target.closest('[data-close]')) target.closest('dialog')?.close();
+        else if (target instanceof HTMLDialogElement) target.close();
+
+        const langLink = target.closest<HTMLAnchorElement>('[data-keep-hash]');
+        if (langLink) langLink.hash = location.hash;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+---
+import { getImage } from 'astro:assets';
+import reviews from '../../../opinie/opinie.json';
+import bgSource from '../../assets/hero/glowna.webp';
+import Base from '../../layouts/Base.astro';
+import { langPaths, t, toLang, type Key } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const tr = t(lang);
+
+// Etykiety ocen z Booking.com przychodzą po angielsku; tytuły pisane przez gości zostają bez zmian.
+const labels: Record<string, Key> = {
+  Exceptional: 'reviews.label.exceptional',
+  Superb: 'reviews.label.superb',
+  Fabulous: 'reviews.label.fabulous',
+  'Very good': 'reviews.label.veryGood',
+  Good: 'reviews.label.good',
+};
+const dateFormat = new Intl.DateTimeFormat(lang, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const items = reviews.reviews
+  .map((r) => ({ ...r, time: Date.parse(r.date) }))
+  .sort((a, b) => (b.time || 0) - (a.time || 0))
+  .map((r) => {
+    const label = labels[r.title];
+    return {
+      ...r,
+      title: label ? tr(label) : r.title,
+      date: Number.isNaN(r.time) ? r.date : dateFormat.format(r.time),
+    };
+  });
+const bg = await getImage({ src: bgSource, width: 1280, format: 'webp' });
+---
+
+<Base lang={lang} page="opinie/" title={tr('meta.title.reviews')}>
+  <div class="bg" aria-hidden="true">
+    <img src={bg.src} alt="" />
+  </div>
+
+  <section class="reviews">
+    <header class="intro">
+      <p class="serif-eyebrow">{tr('reviews.header')}</p>
+      <h1 class="display-title">{tr('reviews.text')}</h1>
+    </header>
+
+    <div class="summary">
+      <span class="summary__score">{reviews.rating}</span>
+      <div class="summary__text">
+        <strong>{tr('badge.exceptional')}</strong>
+        <span>{tr('reviews.basedOn')}</span>
+      </div>
+      <button type="button" class="btn-cta" data-open="booking-dialog">
+        {tr('nav.book')}
+      </button>
+    </div>
+
+    {items.length === 0 ? (
+      <p class="empty">{tr('reviews.empty')}</p>
+    ) : (
+      <ul class="cards">
+        {items.map((r) => (
+          <li class="card">
+            <div class="card__head">
+              <div>
+                <p class="card__author">{r.author}</p>
+                <p class="card__meta">
+                  {r.country} · {r.date}
+                </p>
+              </div>
+              <span class="card__score" aria-label={tr('reviews.score', { score: r.score })}>
+                {r.score}
+              </span>
+            </div>
+            <h2 class="card__title">{r.title}</h2>
+            {r.comment && <p class="card__comment">{r.comment}</p>}
+            <p class="card__source">{r.source}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>
+
+<style>
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--bg);
+  }
+
+  .bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+  }
+
+  .reviews {
+    width: min(92%, 1200px);
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 40px) 0 64px;
+  }
+
+  .intro {
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 40px;
+    padding: 16px 20px;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(17, 26, 37, 0.85);
+  }
+
+  .summary__score {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 48px;
+    border-radius: 8px 8px 8px 0;
+    background: var(--cta);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .summary__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-right: 8px;
+  }
+
+  .summary__text span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(17, 26, 37, 0.8);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition:
+      border-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .card__author {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .card__meta {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .card__score {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: 6px 6px 6px 0;
+    background: var(--cta);
+    font-weight: 700;
+  }
+
+  .card__title {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .card__comment {
+    margin: 0;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .card__source {
+    margin: auto 0 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .reviews {
+      padding-bottom: calc(var(--bar-h) + 40px);
+    }
+
+    .summary {
+      justify-content: center;
+      text-align: left;
+    }
+  }
+</style>

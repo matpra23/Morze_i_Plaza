@@ -23,3 +23,8 @@ npm-debug.log
 # Dependencies
 dist/
 build/
+# Astro
+.astro/
+
+# Pliki robocze
+tmp/

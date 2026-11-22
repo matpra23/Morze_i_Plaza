@@ -1,0 +1,107 @@
+---
+import { Picture } from 'astro:assets';
+import mapImage from '../assets/lokalizacja.webp';
+import { contact } from '../data/contact';
+import { t, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+---
+
+<dialog id="about-dialog" class="modal" aria-labelledby="about-title">
+  <div class="modal__body">
+    <button type="button" class="modal__close" data-close aria-label={tr('common.close')}>
+      <Icon name="x" />
+    </button>
+    <h2 id="about-title">{tr('about.title')}</h2>
+    <p>{tr('about.intro')}</p>
+    <h3>{tr('about.features.title')}</h3>
+    <p>{tr('about.features.p1')}</p>
+    <p>{tr('about.features.p2')}</p>
+    <h3>{tr('about.locations.title')}</h3>
+    <p>{tr('about.locations.p1')}</p>
+    <h3>{tr('about.target.title')}</h3>
+    <p>{tr('about.target.p1')}</p>
+    <p>{tr('about.hosts.p1')}</p>
+  </div>
+</dialog>
+
+<dialog id="location-dialog" class="modal" aria-labelledby="location-title">
+  <div class="modal__body">
+    <button type="button" class="modal__close" data-close aria-label={tr('common.close')}>
+      <Icon name="x" />
+    </button>
+    <h2 id="location-title">{tr('nav.location')}</h2>
+    <address>
+      {tr('location.street')}
+      <br />
+      {contact.postal}
+      <br />
+      {contact.coordsLabel}
+    </address>
+    <a class="maps-btn" href={contact.mapsUrl} target="_blank" rel="noopener">
+      <Icon name="map-pin" size={20} />
+      {tr('location.openMaps')}
+    </a>
+    <p class="parking">{tr('location.parkingNote')}</p>
+    <Picture
+      src={mapImage}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[480, 960]}
+      sizes="(max-width: 640px) calc(100vw - 72px), 520px"
+      alt={tr('location.imageAlt')}
+      class="map-img"
+      loading="lazy"
+    />
+    <h3>{tr('location.cityTitle')}</h3>
+    <p>{tr('location.description')}</p>
+  </div>
+</dialog>
+
+<style>
+  address {
+    margin-bottom: 16px;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-soft);
+  }
+
+  .maps-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+
+  .maps-btn :global(svg) {
+    color: #ff4d4d;
+  }
+
+  .maps-btn:hover {
+    background: linear-gradient(135deg, var(--cta), var(--cta-dark));
+  }
+
+  .modal .parking {
+    margin: 16px 0;
+    color: var(--accent-warm);
+    font-weight: 600;
+  }
+
+  .modal__body :global(.map-img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+</style>
