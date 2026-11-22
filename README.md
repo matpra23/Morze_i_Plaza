@@ -7,17 +7,20 @@
 Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [backlogu](docs/backlog.md).
 
 - `D1`: zmiany wdrażamy przez self-hosted runner GitHub Actions na serwerze domowym (push na `main` -> `git pull --ff-only` + `docker compose up -d --build web`).
+- `D2`: stos strony to Astro 7 + `@astrojs/node` (standalone, strony prerenderowane); prace na gałęzi `redesign` do cutovera (`E1-T12`), do tego czasu produkcja na `main` zostaje na nginx.
 
 Karty decyzji:
 
 - [wdrozenie](docs/decyzje/wdrozenie.md): czytaj, gdy zmieniasz hosting, tunel Cloudflare, Docker, compose albo CI/CD.
+- [front](docs/decyzje/front.md): czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, kalendarz albo formularz rezerwacji.
 
 ## Gdzie co jest
 
 | Ścieżka | Zawartość |
 | --- | --- |
-| `docs/backlog.md` | Bieżący backlog (epik `E0 Prace bieżące`): zadania, status z dowodami, decyzje z powodami, blokery |
+| `docs/backlog.md` | Bieżący backlog (`E0 Prace bieżące`, `E1 Przebudowa na Node.js`): zadania, status z dowodami, decyzje z powodami, blokery |
 | `docs/decyzje/` | Karty decyzji (indeks wyżej) |
+| `docs/heller/` | Raporty konsultacji Hellera Inżyniera (przebudowa na Node.js: `2026-11-22-przebudowa-node-inzynier.md`) |
 | `INSTRUKCJA_PODPIECIA.md` | Podpięcie Apify i iCal z Booking.com (sekrety GitHub Actions) |
 | `.github/workflows/sync-calendar.yml` | Synchronizacja kalendarzy i opinii z Booking.com co 6 h; commituje `opinie/availability.json` i `opinie/opinie.json` z `[skip ci]` |
 | `.github/workflows/deploy.yml` | Wdrożenie na serwer domowy (sekcja „Wdrożenie”) |
