@@ -20,7 +20,8 @@ Karty decyzji:
 | --- | --- |
 | `docs/backlog.md` | Bieżący backlog (`E0 Prace bieżące`, `E1 Przebudowa na Node.js`): zadania, status z dowodami, decyzje z powodami, blokery |
 | `docs/decyzje/` | Karty decyzji (indeks wyżej) |
-| `docs/heller/` | Raporty konsultacji Hellera Inżyniera (przebudowa na Node.js: `2026-11-22-przebudowa-node-inzynier.md`) |
+| `docs/heller/` | Raporty konsultacji Hellera Inżyniera (przebudowa na Node.js: `2026-11-22-przebudowa-node-inzynier.md`; poprawki po bramce QA prototypu: `2026-11-22-poprawki-qa-prototyp-inzynier.md`) |
+| `docs/qa-prototyp-2026-11-22/backlog.md` | Rejestr bramki QA prototypu (`E1-T23`) |
 | `INSTRUKCJA_PODPIECIA.md` | Podpięcie Apify i iCal z Booking.com (sekrety GitHub Actions) |
 | `.github/workflows/sync-calendar.yml` | Synchronizacja kalendarzy i opinii z Booking.com co 6 h; commituje `opinie/availability.json` i `opinie/opinie.json` z `[skip ci]` |
 | `.github/workflows/deploy.yml` | Wdrożenie na serwer domowy (sekcja „Wdrożenie”) |

@@ -15,6 +15,10 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i 
 - **Gdy piszesz albo zmieniasz teksty EN i DE:** Claude tłumaczy PL na DE i poprawia EN, użytkownik sprawdza później (`E1-D5`)
 - **Gdy zmieniasz rezerwację, kalendarz albo opinie:** `mailto:morzeiplaza@gmail.com` + kalendarz z `opinie/availability.json`, opinie z `opinie/opinie.json`; JSON zostają w `opinie/` i są importowane przy buildzie; skrypty i workflow synchronizacji bez zmian (`E1-D6`, `E0-D2`)
 - **Gdy obsługujesz stary adres `/index.html` albo dodajesz przekierowanie:** `/index.html` zwraca 200 z canonical na `/` (canonical w `src/layouts/Base.astro` na każdej stronie), bez 301; build pomija wpis w `redirects` dla adresu, który ma prerenderowany plik (`E1-D7`)
+- **Gdy dobierasz kolory prototypu:** jeden granat: Morze ma granat przycisków `#003b95` (`--sea` = `--primary`), bez zieleni „sukcesu” `#1f7a45`; aplikacja ma jeszcze inny kolor Morza (`src/styles/global.css:13`), przy wdrożeniu osobna zmiana (`E1-D16`)
+- **Gdy nazywasz mapę albo informacje w prototypie:** „Lokalizacja” w headerze i w oknie mapy, „Mapa” tylko w wąskim dolnym pasku; „Informacje” wszędzie, bez „Wyposażenie” (`E1-D17`, `E1-D15`)
+- **Gdy tekst stoi na zdjęciu startu:** podtytuł na ciemnej pigułce `rgba(10,14,20,.65)`, zdjęcie bez przyciemniania; kontrast co najmniej WCAG AA (`E1-D18`, doprecyzowuje `E1-D10`)
+- **Gdy zmieniasz okno mapy albo rezerwacji na komputerze:** w oknie mapy karta z adresem i przyciskiem nawigacji w pasku pod mapą, telefon bez zmian; okno rezerwacji to standardowe okno, zasłanianie dołu headera pod przyciemnieniem jest akceptowane (`E1-D19`)
 - **Gdy dodajesz zdjęcie przez `<Picture>`:** zawsze `fallbackFormat="webp"`; domyślny zapas to PNG w pełnej rozdzielczości (`dist/client/_astro` 201 MB zamiast 19 MB) (`E1-D8`, pułapka 8 w `README.md`)
 
 ## Zastąpione
