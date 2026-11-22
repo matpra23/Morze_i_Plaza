@@ -378,4 +378,18 @@ const labels = [tr('home.start'), ...apartments.map((apt) => tr(apt.navKey))];
       min-height: 44px;
     }
   }
+
+  /* Telefon w poziomie: mało wysokości, więc kontakt w jednym wierszu tuż nad paskiem. */
+  @media (max-height: 520px) and (orientation: landscape) {
+    .contact {
+      bottom: calc(var(--bar-h) + 8px);
+      flex-direction: row;
+      gap: 20px;
+      padding: 0 16px;
+    }
+
+    .arrow {
+      bottom: calc(var(--bar-h) + 2px);
+    }
+  }
 </style>

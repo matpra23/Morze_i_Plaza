@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import beach from '../assets/hero/glowna.webp';
 import { apartments } from '../data/apartments';
 import { contact } from '../data/contact';
 import { t, type Lang } from '../i18n';
@@ -16,18 +17,31 @@ const pins = apartments.map((apt) => ({
 ---
 
 <div class="map-slide">
-  <div
-    class="map"
-    data-map
-    data-center={JSON.stringify(contact.coords)}
-    data-pins={JSON.stringify(pins)}
-    role="region"
-    aria-label={tr('home.mapLabel')}
-  ></div>
+  <Picture
+    src={beach}
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    widths={[640, 1024, 1600, 1920]}
+    sizes="100vw"
+    alt=""
+    class="bg"
+    loading="eager"
+    fetchpriority="high"
+  />
 
-  <div class="overlay">
-    <h1 class="serif-eyebrow">{tr('home.mainHeader')}</h1>
-    <p class="hint">{tr('home.mapHint')}</p>
+  <div class="layout">
+    <h1 class="serif-eyebrow title">{tr('home.mainHeader')}</h1>
+    <div class="map-card">
+      <div
+        class="map"
+        data-map
+        data-center={JSON.stringify(contact.coords)}
+        data-pins={JSON.stringify(pins)}
+        role="region"
+        aria-label={tr('home.mapLabel')}
+      ></div>
+      <p class="hint">{tr('home.mapHint')}</p>
+    </div>
   </div>
 
   {apartments.map((apt) => (
@@ -68,7 +82,7 @@ const pins = apartments.map((apt) => ({
     }[];
     const map = L.map(el, { scrollWheelZoom: false, zoomControl: false }).setView(center, 15);
     L.control.zoom({ position: 'topright' }).addTo(map);
-    // Karta pinezki leży w panelu mapy, pod nakładką z tytułem, więc na czas otwarcia chowamy nakładkę.
+    // Podpowiedź leży nad panelami mapy, więc na czas otwartej karty pinezki ją chowamy.
     map.on('popupopen', () => el.parentElement?.classList.add('popup-open'));
     map.on('popupclose', () => el.parentElement?.classList.remove('popup-open'));
     map.attributionControl.setPrefix(false);
@@ -103,13 +117,11 @@ const pins = apartments.map((apt) => ({
       const card = tpl?.content.firstElementChild?.cloneNode(true);
       const marker = L.marker(center, { icon, title: pin.name, riseOnHover: true }).addTo(map);
       if (card instanceof HTMLElement) {
-        // Header jest nad mapą, więc autoPan musi zostawić pod nim miejsce na kartę.
         marker.bindPopup(card, {
           className: 'map-popup',
           maxWidth: 260,
           minWidth: 260,
-          autoPanPaddingTopLeft: [16, 72],
-          autoPanPaddingBottomRight: [16, 16],
+          autoPanPadding: [12, 12],
         });
       }
     });
@@ -119,63 +131,91 @@ const pins = apartments.map((apt) => ({
 <style>
   .map-slide {
     position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .map-slide :global(.bg) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  .layout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    height: 100%;
+    padding: calc(var(--header-h) + 32px) 125px calc(15vh + 88px) 6vw;
+  }
+
+  .title {
+    flex: 1 1 0;
+    align-self: flex-start;
+    max-width: 520px;
+    margin: 6vh 0 0;
+    color: #fff;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgba(0, 30, 70, 0.6);
+  }
+
+  .map-card {
+    position: relative;
+    isolation: isolate;
+    flex: 0 1 600px;
+    height: min(600px, 100%);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    background: #e8e4dc;
+    box-shadow: 0 24px 60px rgba(0, 30, 60, 0.35);
   }
 
   .map {
     position: absolute;
     inset: 0;
-    background: #0e1620;
-  }
-
-  .map :global(.leaflet-tile-pane) {
-    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.5);
-  }
-
-  .overlay {
-    position: absolute;
-    top: calc(var(--header-h) + 5vh);
-    left: 50%;
-    z-index: 500;
-    width: min(90%, 900px);
-    transform: translateX(-50%);
-    text-align: center;
-    pointer-events: none;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-    transition: opacity 0.2s var(--ease);
-  }
-
-  .popup-open .overlay {
-    opacity: 0;
-  }
-
-  .overlay h1 {
-    color: rgba(255, 255, 255, 0.85);
+    background: #e8e4dc;
   }
 
   .hint {
-    display: inline-block;
-    margin: 4px 0 0;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 500;
+    max-width: calc(100% - 24px);
+    margin: 0;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(17, 26, 37, 0.8);
-    font-size: 14px;
-    text-shadow: none;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    color: #1d1d1f;
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease);
+  }
+
+  .popup-open .hint {
+    opacity: 0;
   }
 
   .map :global(.pin) {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    border: 2px solid #fff;
     border-radius: 20px;
     color: #fff;
     font-family: var(--font-sans), system-ui, sans-serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
     transition: filter 0.2s var(--ease);
   }
 
@@ -186,18 +226,17 @@ const pins = apartments.map((apt) => ({
     width: 14px;
     height: 14px;
     background: inherit;
-    border-right: 2px solid rgba(255, 255, 255, 0.9);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
   }
 
   .map :global(.pin--left::after) {
     right: 6px;
-    transform: rotate(45deg);
   }
 
   .map :global(.pin--right::after) {
     left: 6px;
-    transform: rotate(45deg);
   }
 
   .map :global(.pin:hover),
@@ -213,29 +252,11 @@ const pins = apartments.map((apt) => ({
     background: rgb(var(--beach));
   }
 
-  .map :global(.leaflet-control-attribution) {
-    background: rgba(17, 26, 37, 0.8);
-    color: #c9c9d4;
-  }
-
-  .map :global(.leaflet-control-attribution a) {
-    color: #fff;
-  }
-
-  .map :global(.leaflet-control-zoom) {
-    margin-top: calc(var(--header-h) + 12px);
-  }
-
-  .map :global(.map-popup .leaflet-popup-content-wrapper),
-  .map :global(.map-popup .leaflet-popup-tip) {
-    background: var(--panel);
-    color: var(--text);
-  }
-
   .map :global(.map-popup .leaflet-popup-content-wrapper) {
     padding: 0;
     overflow: hidden;
     border-radius: var(--radius);
+    color: #1d1d1f;
   }
 
   .map :global(.map-popup .leaflet-popup-content) {
@@ -244,6 +265,8 @@ const pins = apartments.map((apt) => ({
   }
 
   .map :global(.map-popup a.leaflet-popup-close-button) {
+    top: 6px;
+    right: 6px;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -251,13 +274,11 @@ const pins = apartments.map((apt) => ({
     color: #fff;
     font-size: 20px;
     line-height: 30px;
-    top: 6px;
-    right: 6px;
   }
 
   .card :global(.card__img) {
     width: 100%;
-    height: 140px;
+    height: 130px;
     object-fit: cover;
   }
 
@@ -265,7 +286,7 @@ const pins = apartments.map((apt) => ({
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 14px 16px 16px;
+    padding: 12px 16px 16px;
   }
 
   .card__name {
@@ -273,7 +294,7 @@ const pins = apartments.map((apt) => ({
   }
 
   .card__facts {
-    color: var(--muted);
+    color: #55555f;
     font-size: 13px;
   }
 
@@ -302,17 +323,64 @@ const pins = apartments.map((apt) => ({
     background: rgb(var(--beach));
   }
 
+  @media (max-width: 960px) {
+    .layout {
+      padding-right: 96px;
+      gap: 32px;
+    }
+  }
+
   @media (max-width: 768px) {
+    .layout {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 16px;
+      /* Na dole: pasek Bookingu, panel kontaktu ze strzałkami (ok. 104 px) i odstępy. */
+      padding: calc(var(--header-h) + 20px) 16px
+        calc(var(--bar-h) + env(safe-area-inset-bottom) + 148px);
+    }
+
+    .title {
+      flex: none;
+      align-self: center;
+      max-width: none;
+      margin: 0;
+      text-align: center;
+    }
+
+    .map-card {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 220px;
+    }
+
     .map :global(.leaflet-control-zoom) {
       display: none;
     }
+  }
 
-    .map :global(.leaflet-bottom) {
-      bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  @media (max-height: 520px) and (orientation: landscape) {
+    .layout {
+      flex-direction: row;
+      align-items: stretch;
+      padding: calc(var(--header-h) + 12px) 72px calc(var(--bar-h) + 64px);
     }
 
+    .title {
+      flex: 1 1 0;
+      align-self: center;
+      text-align: left;
+    }
+
+    .map-card {
+      flex: 1.4 1 0;
+      min-height: 0;
+    }
+
+    /* Karta ma tu ok. 170 px wysokości i podpowiedź zasłoniłaby pinezki. */
     .hint {
-      font-size: 13px;
+      display: none;
     }
   }
 </style>
