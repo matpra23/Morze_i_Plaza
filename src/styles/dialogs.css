@@ -1,0 +1,235 @@
+/* Okna */
+dialog {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--surface);
+}
+dialog::backdrop {
+  background: var(--scrim);
+}
+.sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  border-radius: 22px 22px 0 0;
+}
+.sheet--tall {
+  height: 92dvh;
+  max-height: 92dvh;
+}
+.sheet[open] {
+  animation: sheet-up 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.sheet__in,
+.full__in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: inherit;
+}
+.sheet__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 8px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet__head h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.xbtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  transition: background-color var(--tap);
+}
+.xbtn:active {
+  background: var(--line);
+}
+.xbtn--dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 6px 20px 12px;
+}
+.sheet__foot {
+  flex: none;
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  display: grid;
+  gap: 8px;
+  padding: 10px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--tap);
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row:active {
+  background: var(--soft);
+}
+.row__ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--primary);
+  flex: none;
+}
+.row__txt {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.row__txt small {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.prose {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.prose h3 {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.full {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+}
+.full__in {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--soft);
+}
+.map {
+  position: absolute;
+  inset: 0;
+}
+.leaflet-container:focus-visible {
+  outline-offset: -3px;
+}
+.map-state {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--soft);
+  color: var(--muted);
+}
+.map-state b {
+  color: var(--ink);
+}
+.map-card {
+  flex: none;
+  display: grid;
+  gap: 10px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+.map-card__hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+.map-card__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.map-card__row .ico {
+  color: var(--primary);
+}
+/* Leaflet dokleja swój CSS później, więc podwójna klasa. */
+.leaflet-marker-icon.pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 22px;
+  color: #fff;
+  font: 700 15px/1 var(--font);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.leaflet-marker-icon.pin:focus-visible {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.pin--morze {
+  background: var(--sea);
+}
+.pin--plaza {
+  background: var(--beach);
+}
+/* Kontrolki i atrybucja Leaflet w stylu strony; cztery klasy, bo leaflet.css ładuje się później i ma .leaflet-touch .leaflet-bar a:first-child. */
+.map.leaflet-container {
+  font-family: var(--font);
+}
+.map.leaflet-container .leaflet-bar {
+  border-radius: 12px;
+}
+.map.leaflet-container .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  color: var(--ink);
+  font-family: var(--font);
+}
+.map.leaflet-container .leaflet-bar a:first-child {
+  border-radius: var(--r-inner) var(--r-inner) 0 0;
+}
+.map.leaflet-container .leaflet-bar a:last-child {
+  border-radius: 0 0 var(--r-inner) var(--r-inner);
+}
+.map.leaflet-container .leaflet-control-attribution a {
+  color: var(--primary);
+}

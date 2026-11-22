@@ -1,16 +1,18 @@
 import type { ImageMetadata } from 'astro';
 import type { Key } from '../i18n';
-import seaHero from '../assets/hero/morze.webp';
-import beachHero from '../assets/hero/plaza.webp';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/galeria/*.webp', {
   eager: true,
 });
 
-function photo(name: string, room: Key) {
+function image(name: string) {
   const file = files[`../assets/galeria/${name}.webp`];
   if (!file) throw new Error(`Brak zdjęcia galerii: ${name}`);
-  return { img: file.default, room };
+  return file.default;
+}
+
+function photo(name: string, room: Key) {
+  return { img: image(name), room };
 }
 
 export interface Apartment {
@@ -18,17 +20,36 @@ export interface Apartment {
   nameKey: Key;
   navKey: Key;
   factsKey: Key;
-  hero: ImageMetadata;
+  /** Tło slajdu i miniatura w menu; `backgroundTel` to ujęcie dla telefonu w pionie. */
+  background: ImageMetadata;
+  backgroundTel?: ImageMetadata;
+  /** Odcień apartamentu (klasy `--sea` i `--beach`) oraz teksty karty na starcie, skrótu i etykiety. */
+  tone: 'sea' | 'beach';
+  pillKey: Key;
+  cardFactsKey: Key;
+  shortKey: Key;
+  chips: { icon: string; key: Key }[];
   photos: { img: ImageMetadata; room: Key }[];
 }
 
+// `hero/morze.webp` i `plaza.webp` mają tylko 1024x680, więc tło slajdu to to samo mieszkanie z galerii.
+// Pion z kuchni Plaży to wąski pas szafek, dlatego telefon dostaje salon z lampami.
 export const apartments: Apartment[] = [
   {
     id: 'morze',
     nameKey: 'apt.sea.name',
     navKey: 'nav.sea',
     factsKey: 'apt.sea.facts',
-    hero: seaHero,
+    background: image('duzypokoj_apM'),
+    tone: 'sea',
+    pillKey: 'p.seaPill',
+    cardFactsKey: 'p.seaFacts',
+    shortKey: 'p.seaShort',
+    chips: [
+      { icon: 'stairs', key: 'p.floor2' },
+      { icon: 'sun', key: 'p.terrace' },
+      { icon: 'users', key: 'p.guests4' },
+    ],
     photos: [
       photo('kuchnia_apM', 'room.kitchen'),
       photo('kuchnia2_apM', 'room.kitchen'),
@@ -47,7 +68,17 @@ export const apartments: Apartment[] = [
     nameKey: 'apt.beach.name',
     navKey: 'nav.beach',
     factsKey: 'apt.beach.facts',
-    hero: beachHero,
+    background: image('kuchnia_a2'),
+    tone: 'beach',
+    pillKey: 'p.beachPill',
+    cardFactsKey: 'p.beachFacts',
+    shortKey: 'p.beachShort',
+    chips: [
+      { icon: 'stairs', key: 'p.ground' },
+      { icon: 'sprout', key: 'p.garden' },
+      { icon: 'users', key: 'p.guests4' },
+    ],
+    backgroundTel: image('tv_apP'),
     photos: [
       photo('kuchnia_a2', 'room.kitchen'),
       photo('livingroom2_apP', 'room.living'),

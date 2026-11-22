@@ -1,0 +1,53 @@
+---
+import { apartments, type Apartment } from '../data/apartments';
+import { t, type Lang } from '../i18n';
+import type { backgroundImage } from '../lib/images';
+import SlideBackground from './SlideBackground.astro';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+  apt: Apartment;
+  images: Awaited<ReturnType<typeof backgroundImage>>;
+}
+const { lang, apt, images } = Astro.props;
+const tr = t(lang);
+---
+
+<article class="slide" data-slide={apt.id}>
+  <SlideBackground images={images} priority="low" />
+  <button type="button" class="back-pill" data-back>
+    <SpriteIcon name="left" />
+    {tr('p.back')}
+  </button>
+  <div class="panel">
+    <div class="seg" role="group" aria-label={tr('p.apartment')}>
+      {apartments.map((other) => (
+        <a
+          class={`seg__btn seg__btn--${other.tone}`}
+          href={`#${other.id}`}
+          aria-current={other.id === apt.id ? 'page' : undefined}
+        >
+          {tr(other.navKey)}
+        </a>
+      ))}
+    </div>
+    <h2 class="apt-title">{tr(apt.nameKey)}</h2>
+    <ul class="chips">
+      {apt.chips.map((chip) => (
+        <li>
+          <SpriteIcon name={chip.icon} sm />
+          {tr(chip.key)}
+        </li>
+      ))}
+    </ul>
+    <a class={`btn btn--${apt.tone}`} href={`#galeria-${apt.id}`}>
+      <SpriteIcon name="img" />
+      {tr('p.photos')}
+    </a>
+    <button type="button" class="btn btn--line" data-open="dlg-info">
+      <SpriteIcon name="info" />
+      {tr('nav.about')}
+    </button>
+  </div>
+</article>

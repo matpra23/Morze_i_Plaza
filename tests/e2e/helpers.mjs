@@ -25,11 +25,25 @@ export async function launchBrowser(options) {
   }
 }
 
-// Mechanizm mocka kalendarza jest tylko tu: zmieni się, gdy kalendarz trafi do strony.
-const AVAILABILITY = '**/api/dostepnosc';
+// Kalendarz jest w dokumencie jako <script type="application/json" id="availability">:
+// mock podmienia jego treść w odpowiedzi na każdą nawigację (stąd przeładowanie po zmianie hasha w testach).
+const DOCUMENTS = '**/*';
+const AVAILABILITY_JSON = /(<script type="application\/json" id="availability">)[^<]*(<\/script>)/;
 export const mockAvailability = (page, data) =>
-  page.route(AVAILABILITY, (route) => route.fulfill({ json: data }));
-export const unmockAvailability = (page) => page.unroute(AVAILABILITY);
+  page.route(DOCUMENTS, async (route) => {
+    if (route.request().resourceType() !== 'document') return route.fallback();
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      AVAILABILITY_JSON,
+      (_, open, close) => open + JSON.stringify(data) + close,
+    );
+    return route.fulfill({
+      response,
+      body,
+      headers: { ...response.headers(), 'content-length': String(Buffer.byteLength(body)) },
+    });
+  });
+export const unmockAvailability = (page) => page.unroute(DOCUMENTS);
 
 let passed = 0;
 let failed = 0;

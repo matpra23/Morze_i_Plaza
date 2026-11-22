@@ -1,4 +1,6 @@
 // Klika prototyp jak użytkownik na telefonie i sprawdza każde przejście.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import {
   BASE,
   day,
@@ -778,16 +780,19 @@ for (const [lang, prefix] of [
     `${lang}: paleta tylko z tokenów :root, jeden granat (--sea ${sea[0]}, --primary ${sea[1]})${stray.size ? '; spoza tokenów: ' + [...stray].join('; ') : ''}`,
   );
 }
-const looseHex = await p.evaluate(
-  async () =>
-    (await (await fetch('/styl.css')).text())
-      .replace(/:root\s*{[^}]*}/, '')
-      .match(/#[0-9a-f]{3,8}\b/gi)
-      ?.filter((h) => !/^#(fff|ffffff)$/i.test(h)) ?? [],
-);
+// Źródła arkuszy z src/styles w kolejności z Base.astro: serwowany CSS jest zminifikowany (rgba() jako #rrggbbaa).
+const STYLES = ['tokens', 'shell', 'controls', 'pages', 'dialogs', 'booking', 'desktop'];
+const looseHex =
+  STYLES.map((name) =>
+    readFileSync(fileURLToPath(new URL(`../../src/styles/${name}.css`, import.meta.url)), 'utf8'),
+  )
+    .join('\n')
+    .replace(/:root\s*{[^}]*}/, '')
+    .match(/#[0-9a-f]{3,8}\b/gi)
+    ?.filter((h) => !/^#(fff|ffffff)$/i.test(h)) ?? [];
 ok(
   looseHex.length === 0,
-  `styl.css: żadnego heksa poza :root (poza #fff)${looseHex.length ? ': ' + [...new Set(looseHex)].join(', ') : ''}`,
+  `src/styles: żadnego heksa poza :root (poza #fff)${looseHex.length ? ': ' + [...new Set(looseHex)].join(', ') : ''}`,
 );
 
 // Fokus z klawiatury i kontrast (E1-T27, U4, U5, U33): pierścień 3 px z białym odstępem 2 px, ramki pól co najmniej 3:1.

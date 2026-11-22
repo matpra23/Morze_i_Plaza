@@ -1,0 +1,15 @@
+---
+import type { backgroundImage } from '../lib/images';
+
+interface Props {
+  images: Awaited<ReturnType<typeof backgroundImage>>;
+  priority: 'high' | 'low';
+}
+const { images, priority } = Astro.props;
+---
+
+<picture class="slide__bg">
+  <source media="(min-width: 961px)" srcset={images.lg.src} />
+  <source media="(orientation: portrait)" srcset={images.tel.src} />
+  <img src={images.md.src} alt="" fetchpriority={priority} />
+</picture>

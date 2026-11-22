@@ -1,0 +1,55 @@
+---
+import { apartments } from '../data/apartments';
+import { t, type Lang } from '../i18n';
+import { galleryImage } from '../lib/images';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+// Nazwy i zdjęcia obu apartamentów trafiają do strony jako JSON; skrypty składają z nich galerię i teksty.
+const data = Object.fromEntries(
+  await Promise.all(
+    apartments.map(async (apt) => [
+      apt.id,
+      {
+        name: tr(apt.nameKey),
+        short: tr(apt.navKey),
+        photos: await Promise.all(
+          apt.photos.map(async (photo) => ({
+            ...(await galleryImage(photo.img)),
+            room: tr(photo.room),
+          })),
+        ),
+      },
+    ]),
+  ),
+);
+---
+
+<section class="view page" data-view="galeria" hidden>
+  <div class="subbar">
+    <button type="button" class="subbar__back" data-back>
+      <SpriteIcon name="left" />
+      {tr('p.back')}
+    </button>
+    <h1 class="subbar__title" id="g-title">
+      {tr('apt.sea.name')}
+    </h1>
+    <span class="subbar__meta" id="g-count"></span>
+  </div>
+  <ul class="gallery" id="g-list"></ul>
+  <div class="page-end">
+    <button type="button" class="btn btn--primary" data-open="dlg-booking" id="g-book">
+      <SpriteIcon name="cal" />
+      {tr('nav.book')}
+    </button>
+    <a class="btn btn--line" id="g-other" href="#galeria-plaza"></a>
+  </div>
+</section>
+<script
+  type="application/json"
+  id="apartments-data"
+  set:html={JSON.stringify(data).replace(/</g, '\u003c')}
+></script>

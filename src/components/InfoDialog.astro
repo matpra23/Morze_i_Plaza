@@ -1,0 +1,38 @@
+---
+import { t, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+---
+
+<dialog class="sheet sheet--tall" id="dlg-info" aria-labelledby="info-title">
+  <div class="sheet__in">
+    <div class="sheet__head">
+      <h2 id="info-title">{tr('nav.about')}</h2>
+      <button type="button" class="xbtn" data-close aria-label={tr('common.close')}>
+        <SpriteIcon name="x" />
+      </button>
+    </div>
+    <div class="sheet__body prose">
+      <p>{tr('about.intro')}</p>
+      <h3>{tr('about.features.title')}</h3>
+      <p>{tr('about.features.p1')}</p>
+      <p>{tr('about.features.p2')}</p>
+      <h3>{tr('about.locations.title')}</h3>
+      <p>{tr('about.locations.p1')}</p>
+      <h3>{tr('about.target.title')}</h3>
+      <p>{tr('about.target.p1')}</p>
+      <p>{tr('about.hosts.p1')}</p>
+      <h3>{tr('location.cityTitle')}</h3>
+      <p>{tr('location.description')}</p>
+    </div>
+    <div class="sheet__foot sheet__foot--close">
+      <button type="button" class="btn btn--line" data-close>
+        {tr('common.close')}
+      </button>
+    </div>
+  </div>
+</dialog>

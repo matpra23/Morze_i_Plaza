@@ -1,0 +1,77 @@
+---
+import { formatScore, rating, reviews } from '../data/reviews';
+import { t, type Key, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const labels: Record<string, Key> = {
+  Exceptional: 'reviews.label.exceptional',
+  Superb: 'reviews.label.superb',
+  Fabulous: 'reviews.label.fabulous',
+  'Very good': 'reviews.label.veryGood',
+  Good: 'reviews.label.good',
+};
+const month = new Intl.DateTimeFormat(lang, {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Warsaw',
+});
+const region = new Intl.DisplayNames([lang], { type: 'region' });
+
+function country(code: string) {
+  try {
+    return code ? ` · ${region.of(code)}` : '';
+  } catch {
+    return '';
+  }
+}
+---
+
+<section class="view page" data-view="opinie" hidden>
+  <div class="subbar">
+    <button type="button" class="subbar__back" data-back>
+      <SpriteIcon name="left" />
+      {tr('p.back')}
+    </button>
+    <h1 class="subbar__title">{tr('p.reviewsTitle')}</h1>
+  </div>
+  <div class="rv-summary">
+    <span class="score score--lg">{formatScore(lang, rating)}</span>
+    <div>
+      <b>{tr('badge.exceptional')}</b>
+      <span>
+        {tr('p.basedOn')} {reviews.length} {tr('p.reviewsFrom')}
+      </span>
+    </div>
+  </div>
+  <ul class="rv-list" id="rv-list">
+    {reviews.map((review) => {
+      const label = Object.hasOwn(labels, review.title) ? labels[review.title] : undefined;
+      return (
+        <li class="rv">
+          <div class="rv__head">
+            <span class="score">{formatScore(lang, review.score)}</span>
+            {label && <span class="rv__label">{tr(label)}</span>}
+            <span class="rv__date">{month.format(new Date(review.date))}</span>
+          </div>
+          <p class="rv__who">
+            {review.author}
+            {country(review.country)}
+          </p>
+          {!label && review.title && <p class="rv__title">{review.title}</p>}
+          {review.comment && <p class="rv__text">{review.comment}</p>}
+        </li>
+      );
+    })}
+  </ul>
+  <div class="page-end">
+    <button type="button" class="btn btn--primary" data-open="dlg-booking">
+      <SpriteIcon name="cal" />
+      {tr('nav.book')}
+    </button>
+  </div>
+</section>

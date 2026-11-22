@@ -1,0 +1,35 @@
+---
+import { formatScore, rating } from '../data/reviews';
+import { t, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<nav class="tabbar" aria-label={tr('p.tabbar')}>
+  <a class="tab" href="#start" data-tab="start">
+    <SpriteIcon name="home" />
+    {tr('home.start')}
+  </a>
+  <button type="button" class="tab" data-open="dlg-map">
+    <SpriteIcon name="pin" />
+    {tr('p.map')}
+  </button>
+  <button type="button" class="tab tab--book" data-open="dlg-booking">
+    <SpriteIcon name="cal" />
+    {tr('nav.book')}
+  </button>
+  <a class="tab" href="#opinie" data-tab="opinie">
+    <span class="tab__badge">{formatScore(lang, rating)}</span>
+    <SpriteIcon name="star" />
+    {tr('nav.reviews')}
+  </a>
+  <button type="button" class="tab" data-open="dlg-contact">
+    <SpriteIcon name="phone" />
+    {tr('p.contact')}
+  </button>
+</nav>

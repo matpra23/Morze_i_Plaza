@@ -1,0 +1,352 @@
+/* Tylko komputer */
+.arrow {
+  display: none;
+}
+
+/* Komputer: od 961 px, tak jak menu w headerze. */
+@media (min-width: 961px) {
+  :root {
+    --top-space: 88px;
+  }
+  .app {
+    max-width: none;
+    box-shadow: none;
+  }
+  .tabbar {
+    display: none;
+  }
+
+  /* Karta do 1320 px: menu po obu stronach logo. */
+  .top {
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    flex-wrap: nowrap;
+    max-width: 1320px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 0 7px 0 20px;
+  }
+  .brand {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .top__menu {
+    display: none;
+  }
+  .topnav,
+  .top.is-open .topnav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .topnav__group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .topnav__link[aria-current='page'] {
+    font-weight: 500;
+  }
+  .topnav__link[aria-current='page']::after {
+    width: 100%;
+  }
+  .topnav__extra {
+    gap: 4px;
+    margin: 0;
+  }
+  .lang a {
+    width: 38px;
+    height: 36px;
+  }
+
+  /* Slajdy: treść na środku zdjęcia, jak dziś; strzałki zamiast przesuwania palcem. */
+  .slide {
+    align-items: center;
+    justify-content: safe center;
+    gap: 28px;
+    padding: calc(var(--top-space) + 8px) 104px 32px;
+  }
+  .slide__top {
+    justify-items: center;
+    padding: 0;
+    text-align: center;
+  }
+  .hero-title {
+    font-size: 52px;
+  }
+  .hero-title br {
+    display: none;
+  }
+  .hero-sub {
+    font-size: 18px;
+  }
+  .panel {
+    width: min(760px, 100%);
+    margin-top: 0;
+    padding: 24px;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+  .slide[data-slide='start'] .panel {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .slide[data-slide='start'] .panel__label,
+  .slide[data-slide='start'] .link-btn {
+    grid-column: 1 / -1;
+  }
+  .slide[data-slide='start'] .link-btn {
+    justify-self: center;
+  }
+  .slide:not([data-slide='start']) .panel {
+    width: min(480px, 100%);
+  }
+  .back-pill {
+    position: absolute;
+    top: calc(var(--top-space) + 8px);
+    left: max(16px, calc((100% - 1320px) / 2));
+    margin: 0;
+  }
+  .apt-card__facts {
+    display: grid;
+    justify-items: start;
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-top: -28px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: background-color var(--tap);
+  }
+  .arrow:focus-visible {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+  .arrow--prev {
+    left: 24px;
+  }
+  .arrow--next {
+    right: 24px;
+  }
+
+  /* Galeria i opinie: kilka kolumn, treść do 1200 px. */
+  .subbar {
+    min-height: 60px;
+    padding: 0 max(24px, calc((100% - 1200px) / 2));
+  }
+  .subbar__back {
+    margin-left: -8px;
+  }
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .gallery > li {
+    width: calc((100% - 32px) / 3);
+  }
+  .page-end {
+    grid-template-columns: repeat(auto-fit, minmax(0, 300px));
+    justify-content: center;
+    padding: 8px 24px 40px;
+  }
+  .rv-summary {
+    margin: 24px max(24px, calc((100% - 1200px) / 2)) 0;
+  }
+  /* Siatka, a nie kolumny: najnowsze czytane wierszami od lewej. */
+  .rv-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 16px 24px;
+  }
+
+  /* Okna na środku ekranu zamiast arkuszy od dołu. */
+  .sheet {
+    max-width: 520px;
+    max-height: min(88dvh, 860px);
+    margin: auto;
+    border-radius: 20px;
+  }
+  .sheet--tall {
+    height: fit-content;
+    max-width: 640px;
+    max-height: min(88dvh, 860px);
+  }
+  #dlg-booking {
+    max-width: 560px;
+  }
+  .sheet__foot--close {
+    display: none;
+  }
+  .full {
+    width: min(1200px, calc(100vw - 64px));
+    max-width: none;
+    height: min(860px, calc(100dvh - 64px));
+    margin: auto;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .full__in {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-top: 0;
+  }
+  .map-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 16px 24px;
+  }
+  .map-card__hint {
+    flex-basis: 100%;
+  }
+  .map-card .btn {
+    margin-left: auto;
+  }
+  .lightbox__foot {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    justify-content: center;
+  }
+}
+@media (min-width: 961px) and (max-width: 1339px) {
+  /* Nazwa nie mieści się między menu (najwięcej miejsca potrzebuje DE); zostaje dla czytników ekranu. */
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  .top {
+    left: 12px;
+    right: 12px;
+    padding-left: 16px;
+  }
+  .topnav__group {
+    gap: 16px;
+  }
+  .top__fb {
+    display: none;
+  }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  /* Tylko DE: najdłuższe etykiety, sam węższy odstęp nie wystarcza, więc pigułka Rezerwuj traci kółko. */
+  :lang(de) .topnav__group {
+    gap: 12px;
+  }
+  :lang(de) .top__book {
+    padding-right: 20px;
+  }
+  :lang(de) .top__book-ico {
+    display: none;
+  }
+}
+
+/* Najechanie myszą: tylko kolor i tło, bez zmiany wymiarów. */
+@media (hover: hover) {
+  .btn--primary:not([aria-disabled='true']):hover,
+  .tab--book:hover {
+    background: var(--primary-press);
+  }
+  .btn--sea:hover {
+    background: var(--sea-press);
+  }
+  .btn--beach:hover {
+    background: var(--beach-press);
+  }
+  .btn--line:hover,
+  .apt-card:hover,
+  .apt-opt:hover {
+    background: var(--soft);
+    border-color: var(--muted);
+  }
+  .btn--dark:hover,
+  .xbtn--dark:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+  .xbtn:not(.xbtn--dark):hover,
+  .stepper__btn:not(:disabled):hover {
+    background: var(--line);
+  }
+  .trust:hover,
+  .back-pill:hover,
+  .row:hover,
+  .arrow:hover,
+  .tab:not(.tab--book):hover {
+    background: var(--soft);
+  }
+  .link-btn:hover,
+  .subbar__back:hover {
+    color: var(--primary-press);
+    text-decoration: underline;
+  }
+  .seg__btn:not([aria-current]):hover {
+    color: var(--ink);
+  }
+  .topnav__link:hover,
+  .lang a:not([aria-current]):hover {
+    color: #fff;
+  }
+  .topnav__link:hover::after {
+    width: 100%;
+  }
+  .top__fb:hover,
+  .top__menu:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .top__book:hover {
+    border-color: #fff;
+  }
+  .photo:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+  .pin--morze:hover {
+    background: var(--sea-press);
+  }
+  .pin--plaza:hover {
+    background: var(--beach-press);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .btn,
+  .tab,
+  .seg__btn {
+    transition: none;
+  }
+  .sheet[open] {
+    animation: none;
+  }
+  .spin {
+    animation-duration: 2.4s;
+  }
+}

@@ -1,0 +1,52 @@
+---
+import { contact } from '../data/contact';
+import { t, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+---
+
+<dialog class="full" id="dlg-map" aria-labelledby="map-title">
+  <div class="full__in">
+    <div class="sheet__head">
+      <h2 id="map-title">{tr('nav.location')}</h2>
+      <button type="button" class="xbtn" data-close aria-label={tr('common.close')}>
+        <SpriteIcon name="x" />
+      </button>
+    </div>
+    <div class="map-wrap">
+      <div class="map" id="map"></div>
+      <div class="map-state" id="map-state">
+        <span class="spin spin--dark" aria-hidden="true"></span>
+        <span>{tr('p.mapLoading')}</span>
+      </div>
+      <div class="map-state" id="map-error" hidden>
+        <b>{tr('p.mapError')}</b>
+        <span>{tr('p.mapErrorHelp')}</span>
+        <button type="button" class="btn btn--line" id="map-retry">
+          {tr('p.retry')}
+        </button>
+      </div>
+    </div>
+    <div class="map-card">
+      <p class="map-card__hint" set:html={tr('p.mapHint')} />
+      <div class="map-card__row">
+        <SpriteIcon name="pin" />
+        <span>
+          <b>{tr('location.street')}</b>, {contact.postal}
+        </span>
+      </div>
+      <div class="map-card__row">
+        <SpriteIcon name="car" />
+        <span>{tr('p.parking')}</span>
+      </div>
+      <a class="btn btn--line" href={contact.mapsUrl} target="_blank" rel="noopener">
+        <SpriteIcon name="nav" />
+        {tr('p.navigate')}
+      </a>
+    </div>
+  </div>
+</dialog>

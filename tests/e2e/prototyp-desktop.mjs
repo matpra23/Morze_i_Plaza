@@ -38,10 +38,7 @@ for (const [w, h] of [
       topOverflow: top.scrollWidth - top.clientWidth,
       tabbar: vis('.tabbar'),
       topnav: vis('.topnav'),
-      hero: document
-        .querySelector('.slide[data-slide="start"] .slide__bg img')
-        .currentSrc.split('/')
-        .pop(),
+      hero: document.querySelector('.slide[data-slide="start"] .slide__bg img').naturalWidth,
       centered:
         Math.abs((panel.left + panel.right) / 2 - innerWidth / 2) < 2 &&
         Math.abs((title.left + title.right) / 2 - innerWidth / 2) < 2,
@@ -66,7 +63,7 @@ for (const [w, h] of [
     `${w}px: bez przewijania w bok, header się mieści (nadmiar ${lay.topOverflow})`,
   );
   ok(!lay.tabbar && lay.topnav, `${w}px: menu w headerze, bez dolnego paska`);
-  ok(lay.hero === 'hero-start-lg.webp', `${w}px: duże zdjęcie startu (${lay.hero})`);
+  ok(lay.hero === 1920, `${w}px: duże zdjęcie startu (${lay.hero} px)`);
   ok(lay.centered && lay.panelInView, `${w}px: tytuł i karty na środku, całe na ekranie`);
   await p.screenshot({ path: shotPath(`desk-${w}-start.png`) });
 }
@@ -153,7 +150,7 @@ await p.screenshot({ path: shotPath('desk-1366-galeria.png') });
 await p.click('#g-list .photo >> nth=2');
 await p.waitForTimeout(500);
 ok(
-  (await p.getAttribute('#lb-img', 'src')).endsWith('-lg.webp'),
+  (await p.evaluate(() => document.querySelector('#lb-img').naturalWidth)) === 1600,
   'podgląd zdjęcia: wersja 1600 px',
 );
 await p.keyboard.press('ArrowRight');

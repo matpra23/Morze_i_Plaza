@@ -1,0 +1,13 @@
+---
+interface Props {
+  name: string;
+  sm?: boolean;
+  class?: string;
+}
+const { name, sm = false, class: extra } = Astro.props;
+const classes = ['ico', sm && 'ico--sm', extra].filter(Boolean).join(' ');
+---
+
+<svg class={classes} aria-hidden="true">
+  <use href={`#i-${name}`}></use>
+</svg>
