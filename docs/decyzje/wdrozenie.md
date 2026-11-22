@@ -10,7 +10,8 @@ Czytaj, gdy zmieniasz hosting, tunel Cloudflare, Docker, `docker-compose.yml` al
 - **Gdy zmieniasz `Dockerfile` albo obraz strony:** do cutovera (`E1-T12`) produkcja na `main` zostaje na `nginx:alpine`; obraz Node (Astro, `D2`) powstaje na gałęzi `redesign` (`E1-S2`, `E1-T10`)
 - **Gdy wdrażasz nowy front na produkcję:** kolejno przeniesienie prototypu do aplikacji (`E1-T40`, `E1-T33`..`E1-T39`, `E1-T41`, droga `E1-D23`), `E1-T10` i `E1-S2`, `E1-QA` na canary z finalnym obrazem, cutover `E1-T12` (merge `redesign` do `main`, sekwencja i plan cofnięcia w sekcji 4 planu `docs/heller/2026-11-22-przeniesienie-prototypu-cutover-inzynier.md`); nie wypychaj `redesign` na `main` przed `E1-T10`, bo `Dockerfile` (`nginx:alpine`, `COPY .`) bez `index.html` daje 403 na morzeiplaza.com (`E1-D20`)
 - **Gdy planujesz wdrożenie, a polityki prywatności jeszcze nie ma:** polityka nie blokuje wdrożenia; `E1-T11` nie jest zależnością `E1-QA` ani `E1-T12` i czeka na dane administratora od użytkownika (`E1-D22`)
-- **Gdy budujesz albo uruchamiasz obraz Node:** tunel Cloudflare kieruje na `http://morzeiplaza-web:80` (log cloudflared, config version=2), więc kontener musi nazywać się `morzeiplaza-web` i słuchać na porcie 80 (`E1-S2`)
+- **Gdy budujesz albo uruchamiasz obraz Node:** tunel Cloudflare kieruje na `http://morzeiplaza-web:80` (log cloudflared, config version=2), więc kontener musi nazywać się `morzeiplaza-web` i słuchać na porcie 80; compose nie ma `init`, więc obraz ma `tini` (bez niego `docker stop` trwa 11,18 s) (`E1-S2`, `E1-T10`)
+- **Gdy zmieniasz build zdjęć albo `Dockerfile`:** `getImage` przy buildzie w Dockerze z `@img/sharp-wasm32` (CPU serwera bez x86-64-v2), tylko webp, bez `RUN --mount=type=cache` (Docker bez buildx); wystarcza cache warstw (`E1-D24`)
 
 ## Zastąpione
 

@@ -12,6 +12,7 @@ Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [b
 - `E1-D21`: na produkcję idą odstępstwa prototypu: podstrony jako hashe (`/#morze` itd.), stare adresy tylko przekierowują, sitemap 3 adresy; pinezka prosto do slajdu; natywne pola dat zamiast flatpickr; bez miniatury mapy na komputerze.
 - `E1-D22`: polityka prywatności (`E1-T11`) nie blokuje wdrożenia; dodamy ją, gdy użytkownik poda dane administratora.
 - `E1-D23`: prototyp przenosimy drogą B+, portem prawie 1:1 na komponenty `.astro` i moduły TS, z `getImage`, jednym słownikiem `src/i18n`, danymi `opinie/*.json` importowanymi przy buildzie i fontami z Fonts API.
+- `E1-D24`: zdjęcia budujemy przy buildzie w Dockerze z `@img/sharp-wasm32` (CPU serwera bez x86-64-v2), tylko webp, bez cache mount.
 
 Karty decyzji:
 
@@ -48,6 +49,7 @@ Kod Astro jest na gałęzi `redesign`; Node `>=22.23.4` (`engines` w `package.js
 | `npm run check` | `astro check` (TypeScript strict) |
 | `npm test` | Vitest: parytet kluczy słowników, logika dat rezerwacji |
 | `npm run lint` | ESLint i `prettier --check` |
+| `npm run test:e2e` | Testy Playwright prototypu z `tests/e2e/`; adres `E2E_URL` (zakończony `/`, domyślnie `http://localhost:4401/`), przeglądarka `E2E_CHROMIUM` (w praktyce wymagana; na tym komputerze `%LOCALAPPDATA%\ms-playwright\chromium-1248\chrome-win64\chrome.exe`); zrzuty w `tmp/e2e-shots/` |
 
 ## Overview
 A modern, responsive website showcasing rental apartments in Łeba. The project includes an interactive landing page with a photo carousel and dedicated galleries for each apartment.
