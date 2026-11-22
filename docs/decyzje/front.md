@@ -1,6 +1,6 @@
 # Decyzje: front
 
-Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, kalendarz albo formularz rezerwacji.
+Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i przekierowania, kalendarz albo formularz rezerwacji.
 
 ## Obowiązuje
 
@@ -11,6 +11,8 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, kalendarz albo formularz 
 - **Gdy zmieniasz header albo menu:** szklany pasek; lewo znak i nazwa; środek Morze, Plaża, Informacje, Lokalizacja, Opinie; prawo PL | EN | DE, Facebook, Rezerwuj; na 375 px hamburger z wysuwanym menu (Morze / Plaża / Informacje / Lokalizacja / Opinie / Facebook) (`E1-D4`)
 - **Gdy piszesz albo zmieniasz teksty EN i DE:** Claude tłumaczy PL na DE i poprawia EN, użytkownik sprawdza później (`E1-D5`)
 - **Gdy zmieniasz rezerwację, kalendarz albo opinie:** `mailto:morzeiplaza@gmail.com` + kalendarz z `opinie/availability.json`, opinie z `opinie/opinie.json`; JSON zostają w `opinie/` i są importowane przy buildzie; skrypty i workflow synchronizacji bez zmian (`E1-D6`, `E0-D2`)
+- **Gdy obsługujesz stary adres `/index.html` albo dodajesz przekierowanie:** `/index.html` zwraca 200 z canonical na `/` (canonical w `src/layouts/Base.astro` na każdej stronie), bez 301; build pomija wpis w `redirects` dla adresu, który ma prerenderowany plik (`E1-D7`)
+- **Gdy dodajesz zdjęcie przez `<Picture>`:** zawsze `fallbackFormat="webp"`; domyślny zapas to PNG w pełnej rozdzielczości (`dist/client/_astro` 201 MB zamiast 19 MB) (`E1-D8`, pułapka 8 w `README.md`)
 
 ## Zastąpione
 
@@ -19,3 +21,5 @@ Brak.
 ## Do potwierdzenia
 
 - **Teksty DE i poprawione EN:** czekają na sprawdzenie przez użytkownika (`E1-D5`)
+- **Kalendarz rezerwacji:** `opinie/availability.json` blokuje każdy dzień od 2026-11-21 do 2028-05-20 dla obu apartamentów, więc w formularzu nie da się wybrać daty; czekamy na użytkownika, czy kalendarz na Bookingu jest celowo zamknięty (`E0-D3`)
+- **Nieużywane pliki w `zdjecia/`:** `facebook_logo.png`, `glowna/*.png`, `opinie/opinia1-4.png` czekają na decyzję użytkownika o usunięciu (`E1-D9`)

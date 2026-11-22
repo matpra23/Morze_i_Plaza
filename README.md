@@ -12,7 +12,7 @@ Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [b
 Karty decyzji:
 
 - [wdrozenie](docs/decyzje/wdrozenie.md): czytaj, gdy zmieniasz hosting, tunel Cloudflare, Docker, compose albo CI/CD.
-- [front](docs/decyzje/front.md): czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, kalendarz albo formularz rezerwacji.
+- [front](docs/decyzje/front.md): czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i przekierowania, kalendarz albo formularz rezerwacji.
 
 ## Gdzie co jest
 
@@ -25,7 +25,24 @@ Karty decyzji:
 | `.github/workflows/sync-calendar.yml` | Synchronizacja kalendarzy i opinii z Booking.com co 6 h; commituje `opinie/availability.json` i `opinie/opinie.json` z `[skip ci]` |
 | `.github/workflows/deploy.yml` | Wdrożenie na serwer domowy (sekcja „Wdrożenie”) |
 | `scripts/` | `sync-calendar.js`, `sync-reviews.js` (wołane przez workflow synchronizacji) |
-| `Dockerfile`, `.dockerignore` | Obraz `nginx:alpine` ze stroną |
+| `src/` | Strona Astro (gałąź `redesign`, `D2`): `pages/[...lang]/` (główna, `morze`, `plaza`, `opinie`), `pages/sitemap.xml.ts`, `pages/robots.txt.ts`, `components/`, `layouts/Base.astro`, słowniki `i18n/`, logika dat rezerwacji `lib/booking-dates.ts`, dane `data/` (`contact.ts`, `apartments.ts`), zdjęcia `assets/` |
+| `public/` | Pliki pod stałymi adresami: `favicon.ico`, `materiały/`, `zdjecia/qr.png` |
+| `opinie/` | `availability.json`, `opinie.json` z synchronizacji; strona importuje je przy buildzie (`E1-D6`) |
+| `Dockerfile`, `.dockerignore` | Obraz `nginx:alpine` ze starą stroną statyczną (produkcja na `main`); na `redesign` nie zbuduje strony Astro do `E1-T10` |
+
+## Uruchomienie lokalne
+
+Kod Astro jest na gałęzi `redesign`; Node `>=22.23.4` (`engines` w `package.json`). Po `npm install`:
+
+| Komenda | Działanie |
+| --- | --- |
+| `npm run dev` | Serwer deweloperski Astro |
+| `npm run build` | Build do `dist/` (strony prerenderowane, zdjęcia avif/webp) |
+| `npm start` | Serwer produkcyjny `node dist/server/entry.mjs` na http://localhost:4321 (port zmienia zmienna `PORT`); wymaga wcześniejszego `npm run build` |
+| `npm run preview` | `astro preview` |
+| `npm run check` | `astro check` (TypeScript strict) |
+| `npm test` | Vitest: parytet kluczy słowników, logika dat rezerwacji |
+| `npm run lint` | ESLint i `prettier --check` |
 
 ## Overview
 A modern, responsive website showcasing rental apartments in Łeba. The project includes an interactive landing page with a photo carousel and dedicated galleries for each apartment.
@@ -55,35 +72,10 @@ A modern, responsive website showcasing rental apartments in Łeba. The project 
 ## Implementation
 
 ### Technologie
-- HTML5
-- CSS3 (Flexbox, Grid, CSS variables)
-- JavaScript
-- Flickity.js
+Gałąź `redesign` (`D2`): Astro 7 + `@astrojs/node` (standalone), TypeScript strict, Leaflet + OpenStreetMap, flatpickr, Vitest, ESLint, Prettier. Na `main` do cutovera (`E1-T12`) działa stara strona statyczna (HTML, CSS, JavaScript, Flickity.js).
 
 ### Project Structure
-```
-website-apartamenty/
-├── index.html
-├── style.css
-├── index.js
-├── galeriamorze/
-│   ├── index.html
-│   ├── galerymorze.css
-│   ├── script.js
-│   └── morze-zdjecia/
-├── galeriaplaza/
-│   ├── index.html
-│   ├── galeryplaza.css
-│   ├── script.js
-│   └── plaza-zdjecia/
-├── opinie/
-│   ├── opinie.html
-│   ├── opinie.css
-│   └── script.js
-└── zdjecia/
-├── glowna/
-└── opinie/
-```
+Sekcja „Gdzie co jest” na początku pliku.
 
 ## Code
 - Grouped selectors for better performance
@@ -118,7 +110,7 @@ website-apartamenty/
   - `.env` (chmod 600): `TUNNEL_TOKEN`.
   - `app/`: klon tego repo; `gh` na serwerze zalogowany jako `matpra23`.
 - Cloudflare Tunnel zarządzany z panelu Cloudflare: Public Hostname `morzeiplaza.com` i `www.morzeiplaza.com` -> `http://morzeiplaza-web:80`.
-- Lokalny `.env` (w `.gitignore`): `HOME_SERVER_HOST`, `HOME_SERVER_SSH_USER`, `HOME_SERVER_SSH_PASSWORD`, `CLOUDFLARE_TUNNEL_TOKEN`. `tmp/` jest wykluczony lokalnie w `.git/info/exclude`.
+- Lokalny `.env` (w `.gitignore`): `HOME_SERVER_HOST`, `HOME_SERVER_SSH_USER`, `HOME_SERVER_SSH_PASSWORD`, `CLOUDFLARE_TUNNEL_TOKEN`. `tmp/` jest w `.gitignore` (od `E1-T1`).
 - Lokalny klon na komputerze dev: `origin` = `https://matpra23@github.com/matpra23/Morze_i_Plaza.git`, upstream `main` -> `origin/main`. Aktywnym kontem `gh` jest `office-worker-sbs` (inne projekty), a `matpra23` jest zalogowany w `gh` jako drugie konto. Repo ma własny helper poświadczeń (`git config --local`): `credential.https://github.com.helper` = `""`, a potem `!f() { test "$1" = get && echo username=matpra23 && echo "password=$(gh auth token -u matpra23)"; }; f`. Globalny helper (GCM `manager`) nie ma poświadczeń `matpra23`, a `gh auth git-credential` daje token tylko aktywnego konta (`E0-T3`).
 
 ## Wdrożenie
@@ -149,3 +141,5 @@ Deploy nie cofa zatrzymania `cloudflared`, bo `docker compose up -d --build web`
 5. Na serwerze nie edytuj plików w `app/`, bo `git pull --ff-only` w deployu się wtedy zatrzyma.
 6. Na komputerze dev push działa przez token `matpra23` z `gh auth token -u matpra23`. Wylogowanie `matpra23` z `gh` zepsuje push i fetch; przełączanie aktywnego konta `gh` na nie nie wpływa.
 7. Samo `docker compose stop web` cofnie najbliższy deploy (push na `main` albo synchronizacja co 6 h przez `workflow_run`), bo deploy robi `docker compose up -d --build web`. Do zatrzymania użyj tabeli z sekcji „Zatrzymanie i wznowienie strony”.
+8. Każdy `<Picture>` z `astro:assets` musi mieć `fallbackFormat="webp"`. Bez tego Astro robi zapasowy `<img>` w PNG w pełnej rozdzielczości oryginału (pliki do 17 MB, `dist/client/_astro` 201 MB zamiast 19 MB) (`E1-D8`).
+9. Wpis w `redirects` w `astro.config.mjs` dla adresu, który ma prerenderowany plik (np. `/index.html`), build pomija bez błędu, więc adres zwraca 200 zamiast 301 (`E1-D7`).
