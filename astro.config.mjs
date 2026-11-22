@@ -7,7 +7,6 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   trailingSlash: 'ignore',
   redirects: {
-    '/index.html': '/',
     '/galeriamorze/galerymorze.html': '/morze/',
     '/galeriaplaza/galeryplaza.html': '/plaza/',
     '/opinie/opinie.html': '/opinie/',
