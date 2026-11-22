@@ -8,6 +8,7 @@ Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [b
 
 - `D1`: zmiany wdrażamy przez self-hosted runner GitHub Actions na serwerze domowym (push na `main` -> `git pull --ff-only` + `docker compose up -d --build web`).
 - `D2`: stos strony to Astro 7 + `@astrojs/node` (standalone, strony prerenderowane); prace na gałęzi `redesign` do cutovera (`E1-T12`), do tego czasu produkcja na `main` zostaje na nginx.
+- `E1-D20`: na produkcję idzie prototyp `tmp/prototyp-mobilny` przeniesiony do aplikacji Astro, potem kolejno `E1-S2`, `E1-T10`, `E1-T11`, `E1-QA`, cutover `E1-T12`; `redesign` nie trafia na `main` przed obrazem Node (`E1-T10`).
 
 Karty decyzji:
 
