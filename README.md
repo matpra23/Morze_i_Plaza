@@ -8,7 +8,10 @@ Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [b
 
 - `D1`: zmiany wdrażamy przez self-hosted runner GitHub Actions na serwerze domowym (push na `main` -> `git pull --ff-only` + `docker compose up -d --build web`).
 - `D2`: stos strony to Astro 7 + `@astrojs/node` (standalone, strony prerenderowane); prace na gałęzi `redesign` do cutovera (`E1-T12`), do tego czasu produkcja na `main` zostaje na nginx.
-- `E1-D20`: na produkcję idzie prototyp `tmp/prototyp-mobilny` przeniesiony do aplikacji Astro, potem kolejno `E1-S2`, `E1-T10`, `E1-T11`, `E1-QA`, cutover `E1-T12`; `redesign` nie trafia na `main` przed obrazem Node (`E1-T10`).
+- `E1-D20`: na produkcję idzie prototyp `tmp/prototyp-mobilny` przeniesiony do aplikacji Astro, potem obraz Node (`E1-T10`, `E1-S2`), `E1-QA` i cutover `E1-T12`; `redesign` nie trafia na `main` przed obrazem Node (`E1-T10`).
+- `E1-D21`: na produkcję idą odstępstwa prototypu: podstrony jako hashe (`/#morze` itd.), stare adresy tylko przekierowują, sitemap 3 adresy; pinezka prosto do slajdu; natywne pola dat zamiast flatpickr; bez miniatury mapy na komputerze.
+- `E1-D22`: polityka prywatności (`E1-T11`) nie blokuje wdrożenia; dodamy ją, gdy użytkownik poda dane administratora.
+- `E1-D23`: prototyp przenosimy drogą B+, portem prawie 1:1 na komponenty `.astro` i moduły TS, z `getImage`, jednym słownikiem `src/i18n`, danymi `opinie/*.json` importowanymi przy buildzie i fontami z Fonts API.
 
 Karty decyzji:
 
@@ -21,7 +24,7 @@ Karty decyzji:
 | --- | --- |
 | `docs/backlog.md` | Bieżący backlog (`E0 Prace bieżące`, `E1 Przebudowa na Node.js`): zadania, status z dowodami, decyzje z powodami, blokery |
 | `docs/decyzje/` | Karty decyzji (indeks wyżej) |
-| `docs/heller/` | Raporty konsultacji Hellera Inżyniera (przebudowa na Node.js: `2026-11-22-przebudowa-node-inzynier.md`; poprawki po bramce QA prototypu: `2026-11-22-poprawki-qa-prototyp-inzynier.md`) |
+| `docs/heller/` | Raporty konsultacji Hellera Inżyniera (przebudowa na Node.js: `2026-11-22-przebudowa-node-inzynier.md`; poprawki po bramce QA prototypu: `2026-11-22-poprawki-qa-prototyp-inzynier.md`; przeniesienie prototypu do aplikacji i cutover: `2026-11-22-przeniesienie-prototypu-cutover-inzynier.md`) |
 | `docs/qa-prototyp-2026-11-22/backlog.md` | Rejestr bramki QA prototypu (`E1-T23`) |
 | `INSTRUKCJA_PODPIECIA.md` | Podpięcie Apify i iCal z Booking.com (sekrety GitHub Actions) |
 | `.github/workflows/sync-calendar.yml` | Synchronizacja kalendarzy i opinii z Booking.com co 6 h; commituje `opinie/availability.json` i `opinie/opinie.json` z `[skip ci]` |
