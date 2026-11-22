@@ -25,6 +25,7 @@ const de: Dict = {
   'home.mainHeader': 'Ferienwohnungen in Łeba',
   'home.mapHint': 'Tippen Sie auf eine Stecknadel, um die Wohnung zu sehen',
   'home.mapLabel': 'Karte mit der Lage der Ferienwohnungen',
+  'home.mapOpen': 'Karte anzeigen',
   'home.start': 'Start',
   'home.backToStart': 'Zurück zum Start',
   'home.prev': 'Vorherige Folie',

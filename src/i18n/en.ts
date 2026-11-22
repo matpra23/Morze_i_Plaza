@@ -25,6 +25,7 @@ const en: Dict = {
   'home.mainHeader': 'Apartments in Łeba',
   'home.mapHint': 'Tap a pin to see the apartment',
   'home.mapLabel': 'Map showing where the apartments are',
+  'home.mapOpen': 'Show map',
   'home.start': 'Start',
   'home.backToStart': 'Back to start',
   'home.prev': 'Previous slide',

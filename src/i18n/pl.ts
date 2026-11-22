@@ -23,6 +23,7 @@ const pl = {
   'home.mainHeader': 'Apartamenty w Łebie',
   'home.mapHint': 'Kliknij pinezkę, aby zobaczyć apartament',
   'home.mapLabel': 'Mapa z położeniem apartamentów',
+  'home.mapOpen': 'Pokaż mapę',
   'home.start': 'Start',
   'home.backToStart': 'Powrót na start',
   'home.prev': 'Poprzedni slajd',
