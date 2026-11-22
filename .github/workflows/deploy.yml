@@ -22,7 +22,12 @@ jobs:
         working-directory: /DATA/AppData/morzeiplaza
         run: |
           git -C app pull --ff-only
-          docker compose up -d --build web
+          docker compose up -d --build --wait --wait-timeout 120 web
 
+      # treść, nie tylko HTTP 200: każda wersja językowa ma swój atrybut lang
       - name: Sprawdź stronę przez tunel
-        run: curl -fsS -o /dev/null --retry 5 --retry-delay 3 --retry-all-errors https://morzeiplaza.com/
+        run: |
+          for lang in pl en de; do
+            path=$([ "$lang" = pl ] || echo "$lang/")
+            curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "https://morzeiplaza.com/$path" | grep -q "<html lang=\"$lang\"" || { echo "Brak lang=\"$lang\" na /$path"; exit 1; }
+          done

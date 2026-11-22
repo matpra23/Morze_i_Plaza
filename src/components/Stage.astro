@@ -1,0 +1,73 @@
+---
+import { apartments } from '../data/apartments';
+import { formatScore, rating, reviews } from '../data/reviews';
+import { t, type Lang } from '../i18n';
+import { backgroundImage, thumbImage } from '../lib/images';
+import ApartmentSlide from './ApartmentSlide.astro';
+import SlideBackground from './SlideBackground.astro';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+  start: Awaited<ReturnType<typeof backgroundImage>>;
+}
+const { lang, start } = Astro.props;
+const tr = t(lang);
+const slides = await Promise.all(
+  apartments.map(async (apt) => ({
+    apt,
+    images: await backgroundImage(apt.background, apt.backgroundTel),
+    thumb: await thumbImage(apt.background),
+  })),
+);
+---
+
+<section class="view stage" data-view="stage" aria-label={tr('home.slides')}>
+  <div class="track">
+    <article class="slide" data-slide="start">
+      <SlideBackground images={start} priority="high" />
+      <div class="slide__top">
+        <h1 class="hero-title" set:html={tr('p.heroTitle')} />
+        <p class="hero-sub">{tr('p.heroSub')}</p>
+        <a class="trust" href="#opinie">
+          <span class="score">{formatScore(lang, rating)}</span>
+          <span>
+            {tr('badge.exceptional')} · {reviews.length} {tr('p.reviewsFrom')}
+          </span>
+          <SpriteIcon name="right" sm />
+        </a>
+      </div>
+      <div class="panel">
+        <h2 class="panel__label">{tr('p.pick')}</h2>
+        {slides.map(({ apt, thumb }) => (
+          <a class="apt-card" href={`#${apt.id}`}>
+            <img src={thumb.src} width="56" height="56" alt="" />
+            <span class="apt-card__txt">
+              <span class="apt-card__name">{tr(apt.nameKey)}</span>
+              <span class="apt-card__facts">
+                <span class={`pill pill--${apt.tone}`}>{tr(apt.pillKey)}</span>
+                {tr(apt.cardFactsKey)}
+              </span>
+            </span>
+            <span class={`apt-card__go apt-card__go--${apt.tone}`}>
+              <SpriteIcon name="right" sm />
+            </span>
+          </a>
+        ))}
+        <button type="button" class="link-btn" data-open="dlg-info">
+          <SpriteIcon name="info" />
+          {tr('nav.about')}
+        </button>
+      </div>
+    </article>
+    {slides.map(({ apt, images }) => (
+      <ApartmentSlide lang={lang} apt={apt} images={images} />
+    ))}
+  </div>
+  <button type="button" class="arrow arrow--prev" data-slide-step="-1">
+    <SpriteIcon name="left" />
+  </button>
+  <button type="button" class="arrow arrow--next" data-slide-step="1">
+    <SpriteIcon name="right" />
+  </button>
+</section>

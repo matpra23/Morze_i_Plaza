@@ -1,0 +1,153 @@
+/* Strony: galeria i opinie */
+.subbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 0 16px 0 4px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.subbar__back {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.subbar__back:active {
+  color: var(--primary-press);
+}
+.subbar__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.subbar__meta {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.gallery {
+  display: grid;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--line);
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.photo__cap {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.page-end {
+  display: grid;
+  gap: 10px;
+  padding: 8px 16px 24px;
+}
+
+.rv-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 16px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.rv-summary div {
+  display: grid;
+  gap: 2px;
+}
+.rv-summary b {
+  font-size: 18px;
+}
+.rv-summary div > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.rv-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 16px;
+}
+.rv {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.rv__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.rv__head .score {
+  min-width: 32px;
+  height: 28px;
+  font-size: 14px;
+}
+.rv__label {
+  font-weight: 700;
+}
+/* Data zawsze w osobnej linii: przy długich etykietach (DE, EN) i tak by się zawijała, a karty mają wyglądać tak samo. */
+.rv__date {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.rv__who {
+  font-size: 14px;
+  color: var(--muted);
+}
+.rv__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.rv__who,
+.rv__title,
+.rv__text {
+  overflow-wrap: anywhere;
+}
+.rv__text {
+  font-size: 15px;
+}
+
+/* Na telefonie dolny pasek ma już Rezerwuj. */
+@media (max-width: 960px) {
+  [data-view='opinie'] .page-end {
+    display: none;
+  }
+}

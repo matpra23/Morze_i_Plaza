@@ -1,0 +1,81 @@
+---
+import logo from '../assets/logo.png';
+import { contact } from '../data/contact';
+import { langs, localePath, t, type Lang } from '../i18n';
+import { logoImage } from '../lib/images';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const logoFile = await logoImage(logo);
+---
+
+<!-- Pływająca karta: logo na środku; komputer ma menu po obu stronach, telefon rozwija je w karcie. -->
+<header class="top">
+  <a class="brand" href="#start">
+    <img src={logoFile.src} width="32" height="32" alt="" />
+    <span>{tr('brand')}</span>
+  </a>
+  <button
+    type="button"
+    class="top__menu"
+    aria-expanded="false"
+    aria-controls="topnav"
+    aria-label={tr('p.menu')}
+  >
+    <SpriteIcon name="menu" class="top__menu-open" />
+    <SpriteIcon name="x" class="top__menu-close" />
+  </button>
+  <nav class="topnav" id="topnav" aria-label={tr('nav.main')}>
+    <div class="topnav__group">
+      <a class="topnav__link" href="#morze" data-tab="morze">
+        {tr('nav.sea')}
+      </a>
+      <a class="topnav__link" href="#plaza" data-tab="plaza">
+        {tr('nav.beach')}
+      </a>
+      <button type="button" class="topnav__link" data-open="dlg-info">
+        {tr('nav.about')}
+      </button>
+      <button type="button" class="topnav__link" data-open="dlg-map">
+        {tr('nav.location')}
+      </button>
+    </div>
+    <div class="topnav__group">
+      <a class="topnav__link" href="#opinie" data-tab="opinie">
+        {tr('nav.reviews')}
+      </a>
+      <button type="button" class="topnav__link" data-open="dlg-contact">
+        {tr('p.contact')}
+      </button>
+      <div class="topnav__extra">
+        <div class="lang" role="group" aria-label={tr('nav.lang')}>
+          {langs.map((l) => (
+            <a href={localePath(l)} hreflang={l} lang={l}>
+              {l.toUpperCase()}
+            </a>
+          ))}
+        </div>
+        <a
+          class="top__fb"
+          href={contact.facebook}
+          target="_blank"
+          rel="noopener"
+          aria-label="Facebook"
+          title="Facebook"
+        >
+          <SpriteIcon name="fb" />
+        </a>
+      </div>
+      <button type="button" class="top__book" data-open="dlg-booking">
+        {tr('nav.book')}
+        <span class="top__book-ico">
+          <SpriteIcon name="cal" sm />
+        </span>
+      </button>
+    </div>
+  </nav>
+</header>

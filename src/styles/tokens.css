@@ -1,0 +1,125 @@
+/* Układ: kolumna telefonu (header, widok, dolny pasek); na komputerze ta sama kolumna wyśrodkowana. */
+:root {
+  --primary: #003b95;
+  --primary-press: #00224f;
+  --sea: var(--primary); /* E1-D16: Morze ma ten sam granat co akcja */
+  --sea-press: var(--primary-press);
+  --sea-tint: #ebf0f7;
+  --beach-tint: #e8f3ef;
+  --beach: #023b2a;
+  --beach-press: #012017;
+  --ink: #14181f;
+  --muted: #5b6472;
+  --line: #d5d9e0;
+  --control: #7c8594; /* ramki kontrolek: 3,7:1 na bieli (WCAG 1.4.11); --line zostaje dla separatorów */
+  --surface: #ffffff;
+  --soft: #eef1f5;
+  --night: #1f2a36;
+  --on-dark: #f1f1f1;
+  --disabled: #c9ced6;
+  --disabled-ink: #3f4754;
+  --faint: #9aa2ae;
+  --desk: #dfe3ea;
+  --scrim: rgba(10, 14, 20, 0.55);
+  --danger: #b42318;
+  --r-control: 14px; /* pola, karty wyboru, przyciski; --r-inner dla elementów w środku */
+  --r-inner: 10px;
+  --font: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Miejsce na pływający header: odstęp 8 + karta 56 + odstęp 12. */
+  --top-space: calc(76px + env(safe-area-inset-top, 0px));
+  --tab-h: 64px;
+  --tap: 100ms ease;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--font);
+  -webkit-tap-highlight-color: transparent;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[hidden] {
+  display: none !important;
+}
+/* Granatowy pierścień z białym odstępem: widać go i na ciemnym headerze, i na zdjęciu. */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.ico {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico--sm {
+  width: 18px;
+  height: 18px;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--surface);
+}
+@media (min-width: 600px) {
+  .app {
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 20px 60px rgba(20, 30, 50, 0.18);
+  }
+}

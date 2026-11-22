@@ -1,0 +1,63 @@
+---
+import { clientStrings, langPaths, t, toLang } from '../../i18n';
+import startPhoto from '../../assets/hero/glowna.webp';
+import AppHeader from '../../components/AppHeader.astro';
+import BookingDialog from '../../components/BookingDialog.astro';
+import ContactDialog from '../../components/ContactDialog.astro';
+import GalleryView from '../../components/GalleryView.astro';
+import InfoDialog from '../../components/InfoDialog.astro';
+import MapDialog from '../../components/MapDialog.astro';
+import PhotoDialog from '../../components/PhotoDialog.astro';
+import ReviewsView from '../../components/ReviewsView.astro';
+import Sprite from '../../components/Sprite.astro';
+import Stage from '../../components/Stage.astro';
+import TabBar from '../../components/TabBar.astro';
+import Base from '../../layouts/Base.astro';
+import { backgroundImage } from '../../lib/images';
+
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const tr = t(lang);
+const start = await backgroundImage(startPhoto);
+---
+
+<Base lang={lang} title={tr('meta.title.home')}>
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      as="image"
+      href={start.tel.src}
+      media="(max-width: 960px) and (orientation: portrait)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href={start.md.src}
+      media="(max-width: 960px) and (orientation: landscape)"
+    />
+    <link rel="preload" as="image" href={start.lg.src} media="(min-width: 961px)" />
+  </Fragment>
+  <Sprite />
+  <div class="app">
+    <AppHeader lang={lang} />
+    <main class="views">
+      <Stage lang={lang} start={start} />
+      <GalleryView lang={lang} />
+      <ReviewsView lang={lang} />
+    </main>
+    <TabBar lang={lang} />
+  </div>
+  <ContactDialog lang={lang} />
+  <InfoDialog lang={lang} />
+  <MapDialog lang={lang} />
+  <BookingDialog lang={lang} />
+  <PhotoDialog lang={lang} />
+  <script
+    type="application/json"
+    id="i18n"
+    set:html={JSON.stringify(clientStrings(lang)).replace(/</g, '\u003c')}
+  ></script>
+  <script>
+    import '../../scripts/app';
+  </script>
+</Base>

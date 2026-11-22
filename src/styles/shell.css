@@ -1,0 +1,463 @@
+/* Header: pływająca karta z ciemnego szkła nad treścią, logo na środku (wzór: coachplus.pl). */
+.top {
+  position: absolute;
+  z-index: 20;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 56px;
+  padding: 5px 5px 5px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(20, 24, 31, 0.84);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  color: var(--on-dark);
+  transition: background-color 200ms ease;
+}
+.top.is-open {
+  background: rgba(20, 24, 31, 0.95);
+}
+.brand {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+} /* jasne tło: ciemne fale logo giną na ciemnej karcie */
+.top__menu {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  transition: background-color var(--tap);
+}
+.top__menu:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+.top__menu[aria-expanded='true'] .top__menu-open,
+.top__menu[aria-expanded='false'] .top__menu-close {
+  display: none;
+}
+/* Telefon: menu rozwija się w karcie pod logo. */
+.topnav {
+  display: none;
+  flex-basis: 100%;
+  padding: 4px 11px 11px 0;
+}
+.top.is-open .topnav {
+  display: grid;
+}
+.topnav__group {
+  display: grid;
+}
+.topnav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
+  text-align: left;
+  transition: color 200ms ease;
+}
+.topnav__link[aria-current='page'] {
+  color: #fff;
+  font-weight: 700;
+}
+.topnav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: width 200ms ease;
+}
+.topnav__link[aria-current='page']::after {
+  width: 28px;
+}
+.topnav__extra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 12px;
+}
+.lang {
+  display: flex;
+  padding: 2px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.lang a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  transition:
+    background-color var(--tap),
+    color var(--tap);
+}
+.lang a[aria-current] {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 700;
+}
+.top__fb {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  transition: background-color var(--tap);
+}
+/* Pigułka z kółkiem na końcu, jak „Zaloguj się” na coachplus.pl, w kolorze rezerwacji. */
+.top__book {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  padding: 4px 4px 4px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--tap);
+}
+.top__book:active {
+  background: var(--primary-press);
+}
+.top__book-ico {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+}
+
+/* Widoki */
+.views {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--soft);
+}
+.view {
+  position: absolute;
+  inset: 0;
+}
+.page {
+  inset: var(--top-space) 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--soft);
+}
+
+/* Slajdy */
+.stage {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.track {
+  display: flex;
+  height: 100%;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.track.no-anim {
+  transition: none;
+}
+/* Kolumna z przewijaniem: na niskim ekranie panel nie zasłania nagłówka, tylko slajd się przewija. */
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding-top: var(--top-space);
+  background: var(--night);
+}
+.slide__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.slide__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide__top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 8px 16px 24px;
+  color: #fff;
+}
+.hero-title {
+  font-size: clamp(26px, 8.4vw, 30px);
+  overflow-wrap: break-word;
+  font-weight: 700;
+  line-height: 1.12;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.hero-sub {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(10, 14, 20, 0.65);
+  font-size: 15px;
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+} /* pigułka zamiast przyciemniania zdjęcia: tekst ma 4,5:1 nawet na jasnym piasku */
+.trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color var(--tap);
+}
+.trust:active {
+  background: var(--soft);
+}
+.score {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 8px 8px 8px 0;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.score--lg {
+  min-width: 52px;
+  height: 48px;
+  font-size: 20px;
+  border-radius: 12px 12px 12px 0;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) 14px
+    max(16px, env(safe-area-inset-left, 0px));
+  border-radius: 22px 22px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);
+}
+.panel__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.apt-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition:
+    background-color var(--tap),
+    border-color var(--tap);
+}
+.apt-card:active {
+  background: var(--soft);
+  border-color: var(--muted);
+}
+.apt-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+.apt-card__txt {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.apt-card__name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.apt-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pill {
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill--sea,
+.apt-card__go--sea {
+  background: var(--sea);
+}
+.pill--beach,
+.apt-card__go--beach {
+  background: var(--beach);
+}
+.apt-card__go {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #fff;
+  flex: none;
+}
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.link-btn:active {
+  color: var(--primary-press);
+}
+
+.back-pill {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin: 12px 0 16px max(16px, env(safe-area-inset-left, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transition: background-color var(--tap);
+}
+.back-pill:active {
+  background: var(--soft);
+}
+.back-pill:focus-visible {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 2px 10px rgba(0, 0, 0, 0.22);
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.seg__btn {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    background-color var(--tap),
+    color var(--tap);
+}
+.seg__btn--sea[aria-current='page'] {
+  background: var(--sea);
+  color: #fff;
+}
+.seg__btn--beach[aria-current='page'] {
+  background: var(--beach);
+  color: #fff;
+}
+.apt-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}

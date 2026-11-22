@@ -1,0 +1,62 @@
+---
+import { contact } from '../data/contact';
+import { t, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+const rows = [
+  { icon: 'phone', href: contact.phoneHref, title: tr('p.call'), small: contact.phone },
+  { icon: 'mail', href: `mailto:${contact.email}`, title: tr('p.write'), small: contact.email },
+  {
+    icon: 'fb',
+    href: contact.facebook,
+    title: 'Facebook',
+    small: tr('nav.facebook'),
+    external: true,
+  },
+  {
+    icon: 'nav',
+    href: contact.mapsUrl,
+    title: tr('p.navigate'),
+    small: `${tr('location.street')}, ${contact.postal}`,
+    external: true,
+  },
+];
+---
+
+<dialog class="sheet" id="dlg-contact" aria-labelledby="contact-title">
+  <div class="sheet__in">
+    <div class="sheet__head">
+      <h2 id="contact-title">{tr('p.contact')}</h2>
+      <button type="button" class="xbtn" data-close aria-label={tr('common.close')}>
+        <SpriteIcon name="x" />
+      </button>
+    </div>
+    <div class="sheet__body">
+      {rows.map((row) => (
+        <a
+          class="row"
+          href={row.href}
+          target={row.external ? '_blank' : undefined}
+          rel={row.external ? 'noopener' : undefined}
+        >
+          <span class="row__ico">
+            <SpriteIcon name={row.icon} />
+          </span>
+          <span class="row__txt">
+            <b>{row.title}</b>
+            <small>{row.small}</small>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="sheet__foot sheet__foot--close">
+      <button type="button" class="btn btn--line" data-close>
+        {tr('common.close')}
+      </button>
+    </div>
+  </div>
+</dialog>

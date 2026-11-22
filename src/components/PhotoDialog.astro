@@ -1,0 +1,31 @@
+---
+import { t, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+---
+
+<dialog class="lightbox" id="dlg-photo" aria-label={tr('p.photo')}>
+  <div class="lightbox__in">
+    <div class="lightbox__head">
+      <span class="lightbox__cap" id="lb-cap"></span>
+      <button type="button" class="xbtn xbtn--dark" data-close aria-label={tr('common.close')}>
+        <SpriteIcon name="x" />
+      </button>
+    </div>
+    <img class="lightbox__img" id="lb-img" src="" alt="" />
+    <div class="lightbox__foot">
+      <button type="button" class="btn btn--dark" id="lb-prev">
+        <SpriteIcon name="left" />
+        {tr('p.prevPhoto')}
+      </button>
+      <button type="button" class="btn btn--dark" id="lb-next">
+        {tr('p.nextPhoto')}
+        <SpriteIcon name="right" />
+      </button>
+    </div>
+  </div>
+</dialog>

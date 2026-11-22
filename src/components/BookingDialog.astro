@@ -1,0 +1,142 @@
+---
+import { apartments } from '../data/apartments';
+import availability from '../../opinie/availability.json';
+import { contact } from '../data/contact';
+import { t, type Lang } from '../i18n';
+import SpriteIcon from './SpriteIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const tr = t(Astro.props.lang);
+---
+
+<dialog class="sheet sheet--tall" id="dlg-booking" aria-labelledby="booking-title">
+  <div class="sheet__in">
+    <div class="sheet__head">
+      <h2 id="booking-title">{tr('booking.modal.title')}</h2>
+      <button type="button" class="xbtn" data-close aria-label={tr('common.close')}>
+        <SpriteIcon name="x" />
+      </button>
+    </div>
+    <form class="sheet__body form" id="booking-form" novalidate>
+      <p class="form__lead">{tr('p.bookLead')}</p>
+      <fieldset class="field">
+        <legend>{tr('p.apartment')}</legend>
+        <div class="apt-pick">
+          {apartments.map((apt) => (
+            <label class={`apt-opt apt-opt--${apt.tone}`}>
+              <input type="radio" name="apartment" value={apt.id} id={`apt-${apt.id}`} />
+              <span>
+                <b>{tr(apt.navKey)}</b>
+                <small>{tr(apt.shortKey)}</small>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-in">{tr('p.checkIn')}</label>
+          <input
+            id="f-in"
+            name="checkIn"
+            type="date"
+            required
+            aria-describedby="booking-dates-why"
+          />
+        </div>
+        <div class="field">
+          <label for="f-out">{tr('p.checkOut')}</label>
+          <input
+            id="f-out"
+            name="checkOut"
+            type="date"
+            required
+            aria-describedby="booking-dates-why"
+          />
+        </div>
+      </div>
+      <p class="why" id="booking-dates-why" aria-live="polite"></p>
+      <div class="field">
+        <span class="field__label" id="guests-label">
+          {tr('booking.form.guests')}
+        </span>
+        <div class="stepper" role="group" aria-labelledby="guests-label">
+          <button type="button" class="stepper__btn" data-step="-1" aria-label={tr('p.fewer')}>
+            <SpriteIcon name="minus" />
+          </button>
+          <output id="f-guests" aria-live="polite">
+            2
+          </output>
+          <button type="button" class="stepper__btn" data-step="1" aria-label={tr('p.more')}>
+            <SpriteIcon name="plus" />
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-name">{tr('booking.form.name')}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+      </div>
+      <div class="field">
+        <label for="f-email">{tr('p.email')}</label>
+        <input
+          id="f-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          maxlength="120"
+          required
+        />
+      </div>
+      <div class="field">
+        <label for="f-phone">{tr('p.phone')}</label>
+        <input
+          id="f-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength="30"
+          required
+        />
+      </div>
+      <div class="field">
+        <label for="f-msg">{tr('booking.form.message')}</label>
+        <textarea id="f-msg" name="message" rows="3" maxlength="1000"></textarea>
+      </div>
+      <p class="note">{tr('booking.form.note')}</p>
+    </form>
+    <div class="booking-done" id="booking-done" hidden>
+      <span class="booking-done__ico">
+        <SpriteIcon name="check" />
+      </span>
+      <p
+        set:html={tr('p.doneText', {
+          email: contact.email,
+          phone: contact.phone,
+          phoneHref: contact.phoneHref,
+        })}
+      />
+      <a class="btn btn--line" id="booking-mail" href={`mailto:${contact.email}`}>
+        <SpriteIcon name="mail" />
+        {tr('p.doneAgain')}
+      </a>
+    </div>
+    <div class="sheet__foot">
+      <p class="why" id="booking-why"></p>
+      <button type="submit" form="booking-form" class="btn btn--primary" id="booking-submit">
+        {tr('booking.form.submit')}
+      </button>
+      <button type="button" class="btn btn--primary" id="booking-close" data-close hidden>
+        {tr('common.close')}
+      </button>
+    </div>
+  </div>
+</dialog>
+<script
+  type="application/json"
+  id="availability"
+  set:html={JSON.stringify(availability).replace(/</g, '\u003c')}
+></script>
