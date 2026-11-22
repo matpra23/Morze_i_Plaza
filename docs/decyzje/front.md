@@ -30,4 +30,5 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i 
 - **Teksty DE i poprawione EN:** czekają na sprawdzenie przez użytkownika (`E1-D5`)
 - **Kalendarz rezerwacji:** `opinie/availability.json` blokuje każdy dzień od 2026-11-21 do 2028-05-20 dla obu apartamentów, więc w formularzu nie da się wybrać daty; czekamy na użytkownika, czy kalendarz na Bookingu jest celowo zamknięty (`E0-D3`)
 - **Header, okna formularzy i panel kontaktu:** zostały ciemne w `E1-T13` (DONE); jeśli po podglądzie nadal będzie za ciemno, rozjaśnimy też je; czekamy na ocenę użytkownika (`E1-D10`)
+- **Nowy front mobilny (`E1-T16`):** dolny pasek zamiast hamburgera do 768 px, karty apartamentów na starcie, przełącznik Morze | Plaża, swipe, „Wróć” w galerii, jasne paski; klikany prototyp `E1-T17` gotowy (`node tmp/prototyp-mobilny/serwer.cjs`); czekamy na decyzję użytkownika; po zatwierdzeniu zmienia `E1-D4`, `E1-D13`, `E1-D14`, `E1-T5` i rozstrzyga punkt o headerze wyżej (`E1-D10`)
 - **Nieużywane pliki w `zdjecia/`:** `facebook_logo.png`, `glowna/*.png`, `opinie/opinia1-4.png` czekają na decyzję użytkownika o usunięciu (`E1-D9`)
