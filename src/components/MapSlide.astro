@@ -147,19 +147,18 @@ const pins = apartments.map((apt) => ({
   .layout {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 48px;
+    gap: 24px;
     height: 100%;
-    padding: calc(var(--header-h) + 32px) 125px calc(15vh + 88px) 6vw;
+    /* Na dole: panel kontaktu z karuzeli (bottom 15vh, ok. 56 px) i odstęp, wszystko na jednej osi. */
+    padding: calc(var(--header-h) + 24px) 125px calc(15vh + 80px);
   }
 
   .title {
-    flex: 1 1 0;
-    align-self: flex-start;
-    max-width: 520px;
-    margin: 6vh 0 0;
+    margin: 0;
     color: #fff;
+    text-align: center;
     text-wrap: balance;
     text-shadow: 0 2px 18px rgba(0, 30, 70, 0.6);
   }
@@ -167,8 +166,9 @@ const pins = apartments.map((apt) => ({
   .map-card {
     position: relative;
     isolation: isolate;
-    flex: 0 1 600px;
-    height: min(600px, 100%);
+    flex: 1 1 auto;
+    width: min(1000px, 100%);
+    min-height: 220px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 20px;
@@ -185,8 +185,9 @@ const pins = apartments.map((apt) => ({
   .hint {
     position: absolute;
     top: 12px;
-    left: 12px;
+    left: 50%;
     z-index: 500;
+    width: max-content;
     max-width: calc(100% - 24px);
     margin: 0;
     padding: 6px 14px;
@@ -196,7 +197,9 @@ const pins = apartments.map((apt) => ({
     color: #1d1d1f;
     font-size: 13px;
     font-weight: 600;
+    text-align: center;
     pointer-events: none;
+    transform: translateX(-50%);
     transition: opacity 0.2s var(--ease);
   }
 
@@ -323,36 +326,12 @@ const pins = apartments.map((apt) => ({
     background: rgb(var(--beach));
   }
 
-  @media (max-width: 960px) {
-    .layout {
-      padding-right: 96px;
-      gap: 32px;
-    }
-  }
-
   @media (max-width: 768px) {
     .layout {
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
       gap: 16px;
       /* Na dole: pasek Bookingu, panel kontaktu ze strzałkami (ok. 104 px) i odstępy. */
       padding: calc(var(--header-h) + 20px) 16px
         calc(var(--bar-h) + env(safe-area-inset-bottom) + 148px);
-    }
-
-    .title {
-      flex: none;
-      align-self: center;
-      max-width: none;
-      margin: 0;
-      text-align: center;
-    }
-
-    .map-card {
-      flex: 1 1 auto;
-      height: auto;
-      min-height: 220px;
     }
 
     .map :global(.leaflet-control-zoom) {
