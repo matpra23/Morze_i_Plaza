@@ -6,7 +6,8 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i 
 
 - **Gdy wybierasz framework, bibliotekę albo sposób budowania strony:** Astro 7 + `@astrojs/node` standalone, TypeScript strict, strony prerenderowane, start `node dist/server/entry.mjs`; karuzela własna bez Flickity; zależności z npm, nie z CDN; fonty self-hosted; prace na gałęzi `redesign` do cutovera (`D2`)
 - **Gdy dodajesz język, stronę albo link między językami:** PL bez prefiksu, `/en/`, `/de/`, te same slugi; słowniki TS z typem z `pl.ts`; hreflang + `x-default` = PL; bez auto-przekierowania po języku przeglądarki i bez localStorage (`E1-D1`)
-- **Gdy zmieniasz mapę na landingu:** Leaflet + kafelki OSM w ciemnym stylu; 2 pinezki obok siebie przy Tysiąclecia 6a (przesunięcie w pikselach), Morze granat, Plaża zieleń; klik otwiera kartę ze zdjęciem i przyciskiem do slajdu; przed wdrożeniem wpis o OSM w polityce prywatności (`E1-D2`, `E1-T11`)
+- **Gdy zmieniasz mapę na landingu:** Leaflet + kafelki OSM w zwykłych jasnych kolorach (bez odwrócenia kolorów) w zaokrąglonej karcie na zdjęciu startowym (`E1-D10`); 2 pinezki obok siebie przy Tysiąclecia 6a (przesunięcie w pikselach), Morze granat, Plaża zieleń; klik otwiera kartę ze zdjęciem i przyciskiem do slajdu; przed wdrożeniem wpis o OSM w polityce prywatności (`E1-D2`, `E1-T11`)
+- **Gdy zmieniasz wygląd strony startowej albo tła stron:** start na pełnym zdjęciu `src/assets/hero/glowna.webp` bez przyciemniania, tytuł „Apartamenty w Łebie” na niebie; mapa w zaokrąglonej jasnej karcie: na komputerze tytuł po lewej, karta po prawej, na telefonie tytuł u góry, karta pod nim nad paskiem Bookingu; jaśniejsze tła galerii i opinii; header i okna formularzy zostają ciemne (`E1-D10`, `E1-T13`)
 - **Gdy zmieniasz kolejność albo treść slajdów:** mapa jest pierwszym slajdem zamiast Start, z napisem „Apartamenty w Łebie”; pinezki zastępują linki morze/plaza; slajdy Morze i Plaża jak dziś (`E1-D3`)
 - **Gdy zmieniasz header albo menu:** szklany pasek; lewo znak i nazwa; środek Morze, Plaża, Informacje, Lokalizacja, Opinie; prawo PL | EN | DE, Facebook, Rezerwuj; na 375 px hamburger z wysuwanym menu (Morze / Plaża / Informacje / Lokalizacja / Opinie / Facebook) (`E1-D4`)
 - **Gdy piszesz albo zmieniasz teksty EN i DE:** Claude tłumaczy PL na DE i poprawia EN, użytkownik sprawdza później (`E1-D5`)
@@ -16,10 +17,11 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i 
 
 ## Zastąpione
 
-Brak.
+- **Gdy zmieniasz mapę na landingu:** kafelki OSM z ciemnym filtrem w stylu strony, mapa na pełnym ekranie; zastąpione 2026-11-22 przez `E1-D10`, ciemna wersja zostaje w commicie `d3987cd` (`E1-D2`)
 
 ## Do potwierdzenia
 
 - **Teksty DE i poprawione EN:** czekają na sprawdzenie przez użytkownika (`E1-D5`)
 - **Kalendarz rezerwacji:** `opinie/availability.json` blokuje każdy dzień od 2026-11-21 do 2028-05-20 dla obu apartamentów, więc w formularzu nie da się wybrać daty; czekamy na użytkownika, czy kalendarz na Bookingu jest celowo zamknięty (`E0-D3`)
+- **Header i okna formularzy:** zostają ciemne; jeśli po podglądzie `E1-T13` nadal będzie za ciemno, rozjaśnimy też je; czekamy na ocenę użytkownika (`E1-D10`)
 - **Nieużywane pliki w `zdjecia/`:** `facebook_logo.png`, `glowna/*.png`, `opinie/opinia1-4.png` czekają na decyzję użytkownika o usunięciu (`E1-D9`)
