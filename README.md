@@ -8,11 +8,12 @@ Indeks decyzji dotyczących wielu obszarów. Źródłem jest wiersz decyzji w [b
 
 - `D1`: zmiany wdrażamy przez self-hosted runner GitHub Actions na serwerze domowym (push na `main` -> `git pull --ff-only` + `docker compose up -d --build web`).
 - `D2`: stos strony to Astro 7 + `@astrojs/node` (standalone, strony prerenderowane); prace na gałęzi `redesign` do cutovera (`E1-T12`), do tego czasu produkcja na `main` zostaje na nginx.
-- `E1-D20`: na produkcję idzie prototyp `tmp/prototyp-mobilny` przeniesiony do aplikacji Astro, potem obraz Node (`E1-T10`, `E1-S2`), `E1-QA` i cutover `E1-T12`; `redesign` nie trafia na `main` przed obrazem Node (`E1-T10`).
+- `E1-D20`: na produkcję idzie prototyp `tmp/prototyp-mobilny` przeniesiony do aplikacji Astro, potem obraz Node (`E1-T10`) i cutover `E1-T12`; `redesign` nie trafia na `main` przed obrazem Node (`E1-T10`).
 - `E1-D21`: na produkcję idą odstępstwa prototypu: podstrony jako hashe (`/#morze` itd.), stare adresy tylko przekierowują, sitemap 3 adresy; pinezka prosto do slajdu; natywne pola dat zamiast flatpickr; bez miniatury mapy na komputerze.
 - `E1-D22`: polityka prywatności (`E1-T11`) nie blokuje wdrożenia; dodamy ją, gdy użytkownik poda dane administratora.
 - `E1-D23`: prototyp przenosimy drogą B+, portem prawie 1:1 na komponenty `.astro` i moduły TS, z `getImage`, jednym słownikiem `src/i18n`, danymi `opinie/*.json` importowanymi przy buildzie i fontami z Fonts API.
 - `E1-D24`: zdjęcia budujemy przy buildzie w Dockerze z `@img/sharp-wasm32` (CPU serwera bez x86-64-v2), tylko webp, bez cache mount.
+- `E1-D25`: port prototypu idzie na `main` bez canary i bez bramki QA obok produkcji; przed pushem lokalnie e2e 116/116 i 55/55 oraz `check`, `test`, `lint`, `build`.
 
 Karty decyzji:
 
