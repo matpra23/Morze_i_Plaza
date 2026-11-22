@@ -23,5 +23,5 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i 
 
 - **Teksty DE i poprawione EN:** czekają na sprawdzenie przez użytkownika (`E1-D5`)
 - **Kalendarz rezerwacji:** `opinie/availability.json` blokuje każdy dzień od 2026-11-21 do 2028-05-20 dla obu apartamentów, więc w formularzu nie da się wybrać daty; czekamy na użytkownika, czy kalendarz na Bookingu jest celowo zamknięty (`E0-D3`)
-- **Header i okna formularzy:** zostają ciemne; jeśli po podglądzie `E1-T13` nadal będzie za ciemno, rozjaśnimy też je; czekamy na ocenę użytkownika (`E1-D10`)
+- **Header, okna formularzy i panel kontaktu:** zostały ciemne w `E1-T13` (DONE); jeśli po podglądzie nadal będzie za ciemno, rozjaśnimy też je; czekamy na ocenę użytkownika (`E1-D10`)
 - **Nieużywane pliki w `zdjecia/`:** `facebook_logo.png`, `glowna/*.png`, `opinie/opinia1-4.png` czekają na decyzję użytkownika o usunięciu (`E1-D9`)
