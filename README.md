@@ -19,6 +19,7 @@ Karty decyzji:
 
 - [wdrozenie](docs/decyzje/wdrozenie.md): czytaj, gdy zmieniasz hosting, tunel Cloudflare, Docker, compose albo CI/CD.
 - [front](docs/decyzje/front.md): czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i przekierowania, kalendarz albo formularz rezerwacji.
+- [widocznosc](docs/decyzje/widocznosc.md): czytaj, gdy zakładasz albo zmieniasz wizytówkę w Mapach Google (Profil Firmy w Google) albo pinezkę projektu.
 - [jednorazowe](docs/decyzje/jednorazowe.md): czytaj, gdy szukasz, jak przebiegła zamknięta sprawa (np. kolejność i zabezpieczenia cutovera `E1-T12`).
 
 ## Gdzie co jest
