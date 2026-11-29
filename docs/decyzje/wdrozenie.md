@@ -18,4 +18,4 @@ Brak.
 
 ## Do potwierdzenia
 
-Brak.
+- **Gdy zmieniasz hosting:** trwa przeniesienie na GitHub Pages (`D3`, `E0-T5`); linie o serwerze domowym, tunelu i runnerze zastąpić dopiero po wyłączeniu serwera
