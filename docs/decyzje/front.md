@@ -19,8 +19,8 @@ Czytaj, gdy zmieniasz wygląd, teksty, języki, mapę, zdjęcia, stare adresy i 
 - **Gdy tekst stoi na zdjęciu startu:** podtytuł na ciemnej pigułce `rgba(10,14,20,.65)`, zdjęcie bez przyciemniania; kontrast co najmniej WCAG AA (`E1-D18`, doprecyzowuje `E1-D10`)
 - **Gdy zmieniasz okno mapy albo rezerwacji na komputerze:** w oknie mapy karta z adresem i przyciskiem nawigacji w pasku pod mapą, telefon bez zmian; okno rezerwacji to standardowe okno, zasłanianie dołu headera pod przyciemnieniem jest akceptowane (`E1-D19`)
 - **Gdy zmieniasz front w aplikacji:** wzorem wyglądu i nawigacji jest prototyp `tmp/prototyp-mobilny` z bramki `E1-T23`, przeniesiony do aplikacji i wdrożony 2026-11-23 (`E1-D20`, `E1-T12`); komponenty `.astro` i moduły TS, zdjęcia przez `getImage`, jeden słownik `src/i18n`, `opinie/*.json` importowane przy buildzie, fonty z Fonts API (`E1-D23`); e2e `npm run test:e2e` na zbudowanej aplikacji ma dawać 116/116 i 55/55 (`E1-T40`)
-- **Gdy dodajesz zdjęcie albo wybierasz format obrazu:** tylko webp, bez AVIF, bo serwer buduje AVIF do 2 min na sztukę; zdjęcia przez `getImage` przy buildzie z `@img/sharp-wasm32` (`E1-D24`)
-- **Gdy dodajesz zdjęcie przez `<Picture>`:** zawsze `fallbackFormat="webp"`; domyślny zapas to PNG w pełnej rozdzielczości (`dist/client/_astro` 201 MB zamiast 19 MB) (`E1-D8`, pułapka 8 w `README.md`)
+- **Gdy dodajesz zdjęcie albo wybierasz format obrazu:** tylko webp, bez AVIF (`src/lib/images.ts`), zdjęcia przez `getImage` przy buildzie w GitHub Actions; powód z `E1-D24` (wolny sharp na serwerze domowym) zniknął 2026-11-29 razem z serwerem (`D3`), więc AVIF wymaga nowej decyzji
+- **Gdy dodajesz zdjęcie przez `<Picture>`:** zawsze `fallbackFormat="webp"`; domyślny zapas to PNG w pełnej rozdzielczości (katalog `_astro` 201 MB zamiast 19 MB) (`E1-D8`, pułapka 4 w `README.md`)
 
 ## Zastąpione
 
