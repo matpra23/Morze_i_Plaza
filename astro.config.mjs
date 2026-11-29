@@ -1,5 +1,4 @@
 import { defineConfig, fontProviders } from 'astro/config';
-import node from '@astrojs/node';
 
 // Podstrony są hashami na stronie głównej (E1-D21), a stare adresy tylko przekierowują.
 // Slugi z językiem (`/en/morze/`) prowadzą na stronę główną tego języka.
@@ -16,13 +15,9 @@ for (const prefix of ['', '/en', '/de']) {
   }
 }
 
-// Bez adaptera Astro zapisuje przekierowania jako statyczne pliki HTML (GitHub Pages); adapter Node obsługuje je dopiero w runtime.
-const adapter = process.env.GITHUB_PAGES === 'true' ? undefined : node({ mode: 'standalone' });
-
 export default defineConfig({
   site: 'https://morzeiplaza.com',
   output: 'static',
-  adapter,
   trailingSlash: 'ignore',
   redirects,
   fonts: [
