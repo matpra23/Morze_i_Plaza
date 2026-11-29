@@ -16,10 +16,13 @@ for (const prefix of ['', '/en', '/de']) {
   }
 }
 
+// Bez adaptera Astro zapisuje przekierowania jako statyczne pliki HTML (GitHub Pages); adapter Node obsługuje je dopiero w runtime.
+const adapter = process.env.GITHUB_PAGES === 'true' ? undefined : node({ mode: 'standalone' });
+
 export default defineConfig({
   site: 'https://morzeiplaza.com',
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
+  adapter,
   trailingSlash: 'ignore',
   redirects,
   fonts: [
