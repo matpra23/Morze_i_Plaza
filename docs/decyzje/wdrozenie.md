@@ -18,4 +18,5 @@ Brak.
 
 ## Do potwierdzenia
 
-- **Gdy zmieniasz hosting:** trwa przeniesienie na GitHub Pages (`D3`, `E0-T5`); linie o serwerze domowym, tunelu i runnerze zastąpić dopiero po wyłączeniu serwera
+- **Gdy zmieniasz hosting:** trwa przeniesienie na GitHub Pages (`D3`, `E0-T5`); Pages już publikuje stronę (`.github/workflows/pages.yml`), ale do zmiany DNS przez użytkownika produkcja działa z serwera domowego, a `deploy.yml` nadal wdraża; linie o serwerze domowym, tunelu i runnerze zastąpić dopiero po wyłączeniu serwera
+- **Gdy DNS już wskazuje na Pages:** kroki czekające na potwierdzenie użytkownika, po kolei: (1) usunąć `deploy.yml`; (2) na serwerze `docker compose down` w `/DATA/AppData/morzeiplaza`; (3) odinstalować runnera `homeserver` i usunąć go z repo; (4) usunąć `/DATA/AppData/morzeiplaza`; (5) uprościć `astro.config.mjs` (bez adaptera) i usunąć `Dockerfile`; (6) zaktualizować README i zastąpić w tej karcie `D1` i `E0-D1` (`E0-T5`)
