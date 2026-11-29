@@ -19,5 +19,5 @@ Brak.
 
 ## Do potwierdzenia
 
-- **Gdy zmieniasz hosting:** trwa przeniesienie na GitHub Pages (`D3`, `E0-T5`); Pages już publikuje stronę (`.github/workflows/pages.yml`), ale do zmiany DNS przez użytkownika produkcja działa z serwera domowego, a `deploy.yml` nadal wdraża; linie o serwerze domowym, tunelu i runnerze zastąpić dopiero po wyłączeniu serwera
-- **Gdy DNS już wskazuje na Pages:** kroki czekające na potwierdzenie użytkownika, po kolei: (1) usunąć `deploy.yml`; (2) na serwerze `docker compose down` w `/DATA/AppData/morzeiplaza`; (3) odinstalować runnera `homeserver` i usunąć go z repo; (4) usunąć `/DATA/AppData/morzeiplaza`; (5) uprościć `astro.config.mjs` (bez adaptera) i usunąć `Dockerfile`; (6) zaktualizować README i zastąpić w tej karcie `D1` i `E0-D1`; (7) usunąć tunel i strefę w Cloudflare (użytkownik) (`E0-T5`, `D4`)
+- **Gdy zmieniasz hosting:** od 2026-11-29 strona działa z GitHub Pages (`.github/workflows/pages.yml`), DNS jest w home.pl, a serwer domowy jest zatrzymany odwracalnie (`docker compose stop`, `deploy.yml` wyłączony w GitHub) (`D3`, `D4`, `E0-T5`); linie o serwerze domowym, tunelu, runnerze i obrazie Docker obowiązują do usunięcia serwera i zastępuje je `E0-T6`
+- **Gdy usuwasz serwer domowy albo upraszczasz repo:** kroki i warunek (48 godzin od zmiany serwerów nazw i zgoda użytkownika) są w `E0-T6`; nieodwracalne są dopiero usunięcie danych na serwerze i runnera
