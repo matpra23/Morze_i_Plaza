@@ -4,7 +4,7 @@ Czytaj, gdy zmieniasz hosting, DNS domeny, GitHub Pages albo CI/CD (workflow pub
 
 ## Obowiązuje
 
-- **Gdy wdrażasz zmianę:** strona jest na GitHub Pages; `.github/workflows/pages.yml` buduje ją (`npm ci`, `npm run build` na `ubuntu-latest`) i publikuje `dist` po pushu na `main`, po udanej synchronizacji Booking.com i ręcznie; domena z `public/CNAME` (`D3`, `D5`, `E0-T5`, `E0-T6`)
+- **Gdy wdrażasz zmianę:** strona jest na GitHub Pages; `.github/workflows/pages.yml` buduje ją (`npm ci`, `npm run build` na `ubuntu-latest`) i publikuje `dist` po pushu na `main`, po udanej synchronizacji Booking.com i ręcznie; domena z `public/CNAME`; źródło Pages „GitHub Actions” (`build_type=workflow`), nie „Deploy from a branch”, a domenę ustawiaj przez API razem z `build_type=workflow` (`D3`, `D5`, `E0-T5`, `E0-T6`, `E0-T7`)
 - **Gdy ustawiasz DNS albo proxy domeny:** DNS `morzeiplaza.com` w home.pl, hosting GitHub Pages, CI/CD GitHub Actions; Cloudflare znika w całości (DNS, tunel, proxy), nie proponować go jako DNS ani proxy (`D4`)
 - **Gdy zmieniasz workflow synchronizacji albo publikacji:** `pages.yml` startuje też przez `workflow_run` po udanej synchronizacji Booking.com; `[skip ci]` w commitach synchronizacji zostaje (`E0-D2`)
 - **Gdy planujesz wdrożenie, a polityki prywatności jeszcze nie ma:** polityka nie blokuje wdrożenia; `E1-T11` nie jest zależnością `E1-QA` ani `E1-T12` i czeka na dane administratora od użytkownika (`E1-D22`)

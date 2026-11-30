@@ -115,7 +115,7 @@ Sekcja „Gdzie co jest” na początku pliku.
 
 ## Hosting i dostęp
 
-- Hosting: GitHub Pages w publicznym repo `matpra23/Morze_i_Plaza` (API 2026-11-30: `visibility: public`), domena własna `morzeiplaza.com` (`D3`). Źródło publikacji od 2026-11-30: „Deploy from a branch” (`build_type: legacy`, source `main` `/`), wcześniej GitHub Actions (`build_type=workflow`); przełączył je GitHub przy zapisie domeny w Settings → Pages podczas naprawy publikacji (`E0-T7`). Domena jest w `public/CNAME` i w pliku `CNAME` w katalogu głównym repo (dodany przez GitHub w commicie `cfd885f`, dubluje `public/CNAME`).
+- Hosting: GitHub Pages w publicznym repo `matpra23/Morze_i_Plaza` (API 2026-11-30: `visibility: public`), domena własna `morzeiplaza.com` (`D3`). Źródło publikacji: GitHub Actions (`build_type=workflow`), domena w ustawieniach Pages ustawiona przez API (`cname=morzeiplaza.com`). 2026-11-30 źródło było od 18:21 do 20:12 UTC „Deploy from a branch” (`build_type: legacy`) po zapisie domeny w UI; przywrócone przez API (`E0-T7`, pułapka 7). Plik `CNAME` w katalogu głównym repo (commit `cfd885f`) zostaje, przy `build_type: workflow` jest ignorowany i dubluje `public/CNAME`.
 - DNS: w home.pl, serwery nazw home.pl (`dns.home.pl`, `dns2.home.pl`, `dns3.home.pl`); rekordy: 4 x A dla `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) i CNAME `www` -> `matpra23.github.io`; bez Cloudflare (`D4`).
 - HTTPS: certyfikat Let's Encrypt wydaje i odnawia GitHub; `www` i `http` przekierowują 301 na `https://morzeiplaza.com/`.
 - Lokalny `.env` i `tmp/` są w `.gitignore`.
@@ -125,15 +125,15 @@ Sekcja „Gdzie co jest” na początku pliku.
 
 - Workflow `.github/workflows/pages.yml` startuje przy pushu na `main`, po workflow „Sync Booking.com Data (Calendars & Reviews)” (`workflow_run`, tylko conclusion `success`, `E0-D2`) i ręcznie. Job `build` na `ubuntu-latest` (Node 24): `npm ci`, `npm run build`, upload `dist`; job `deploy`: `actions/deploy-pages`.
 - Ręczne wdrożenie: w lokalnym folderze `GH_TOKEN=$(gh auth token -u matpra23) gh workflow run pages.yml`.
-- Z pushów `pages.yml` wdraża tylko push na `main` (także merge PR na GitHubie). Push na inną gałąź i commit z `[skip ci]` nie uruchamiają `pages.yml`. Commit tylko dokumentacji kończ `[skip ci]`.
-- Przy `build_type: legacy` (od 2026-11-30, `E0-T7`) każdy push na `main` uruchamia też dynamiczny workflow `pages-build-deployment`: Jekyll na katalogu głównym repo. Udany build opublikowałby wyrenderowany README zamiast strony Astro; run `46483339726` padł („YOUR SITE COULD NOT BE BUILT”). Czy `[skip ci]` go wstrzymuje, nie sprawdzono.
+- Z pushów wdraża tylko push na `main` (także merge PR na GitHubie). Push na inną gałąź i commit z `[skip ci]` niczego nie wdrażają. Commit tylko dokumentacji kończ `[skip ci]`.
 - Komendy `gh` w lokalnym folderze wymagają prefiksu `GH_TOKEN=$(gh auth token -u matpra23)`, bo aktywne konto `office-worker-sbs` dostaje `HTTP 404` na tym repo.
 
 ## Pułapki
 
-1. Publicznie serwowany jest tylko build Astro (`dist`), a nie całe repo; plik pod stałym adresem musi leżeć w `public/`. Przy `build_type: legacy` udany build `pages-build-deployment` podmieniłby to na wyrenderowane repo (sekcja „Wdrożenie”, `E0-T7`).
+1. Publicznie serwowany jest tylko build Astro (`dist`), a nie całe repo; plik pod stałym adresem musi leżeć w `public/`.
 2. Commity synchronizacji mają `[skip ci]`, dlatego `pages.yml` ma osobny trigger `workflow_run` (`E0-D2`).
 3. Na komputerze dev push działa przez token `matpra23` z `gh auth token -u matpra23`. Wylogowanie `matpra23` z `gh` zepsuje push i fetch; przełączanie aktywnego konta `gh` na nie nie wpływa.
 4. Każdy `<Picture>` z `astro:assets` musi mieć `fallbackFormat="webp"`. Bez tego Astro robi zapasowy `<img>` w PNG w pełnej rozdzielczości oryginału (pliki do 17 MB, katalog `_astro` 201 MB zamiast 19 MB) (`E1-D8`).
 5. Wpis w `redirects` w `astro.config.mjs` dla adresu, który ma prerenderowany plik (np. `/index.html`), build pomija bez błędu (`E1-D7`). Pozostałe przekierowania build statyczny zapisuje jako strony HTML, które przekierowują w przeglądarce, więc serwer zwraca 200, a nie 301 (np. `/morze/`); adres kończący się na `.html` (np. `/galeriamorze/galerymorze.html`) GitHub Pages najpierw przekierowuje 301 na tę samą ścieżkę z `/` na końcu.
 6. Push zmian w `.github/workflows/` wymaga zakresu `workflow` w tokenie `gh` konta `matpra23` (dodany 2026-11-22). Bez niego GitHub odrzuca push: „refusing to allow an OAuth App to create or update workflow … without `workflow` scope”.
+7. Zapis domeny w Settings → Pages przez UI może przełączyć źródło na „Deploy from a branch” (`build_type: legacy`) i dodać commit „Create CNAME”; wtedy każdy push na `main` uruchamia Jekylla na surowym repo, który przy powodzeniu opublikowałby README zamiast strony Astro. Domenę ustawiaj przez API razem ze źródłem: `GH_TOKEN=$(gh auth token -u matpra23) gh api -X PUT repos/matpra23/Morze_i_Plaza/pages -f build_type=workflow -f cname=morzeiplaza.com` (`E0-T7`).
