@@ -38,7 +38,7 @@ Karty decyzji:
 | `.github/workflows/pages.yml` | Build i publikacja strony na GitHub Pages (sekcja „Wdrożenie”) |
 | `scripts/` | `sync-calendar.js`, `sync-reviews.js` (wołane przez workflow synchronizacji) |
 | `src/` | Strona Astro (`D2`): jedna strona `pages/[...lang]/index.astro` na `/`, `/en/`, `/de/` z widokami na hashach (`/#morze`, `/#plaza`, `/#opinie`, `/#galeria-morze`, `/#galeria-plaza`); `/morze/`, `/plaza/`, `/opinie/` (i EN, DE) oraz `.html` to przekierowania generowane w `astro.config.mjs` (`E1-D21`); `pages/sitemap.xml.ts`, `pages/robots.txt.ts`; komponenty `AppHeader`, `Stage`, `TabBar`, `ApartmentSlide`, `GalleryView`, `ReviewsView`, `MapDialog`, `BookingDialog`, `ContactDialog`, `InfoDialog`, `PhotoDialog`, `SlideBackground`, `Sprite`, `SpriteIcon`; skrypty klienta `scripts/*.ts`; style `styles/{tokens,shell,controls,pages,dialogs,booking,desktop}.css`; `layouts/Base.astro`; słowniki `i18n/`; `lib/{route,booking-form,booking-dates,images}.ts`; dane `data/` (`contact.ts`, `apartments.ts`, `reviews.ts`); zdjęcia `assets/` |
-| `public/` | Pliki pod stałymi adresami: `CNAME` (domena dla GitHub Pages), `favicon.ico`, `materiały/`, `zdjecia/qr.png` |
+| `public/` | Pliki pod stałymi adresami: `CNAME` (zostaje, ale przy źródle GitHub Actions GitHub Pages go ignoruje; domena jest w ustawieniach Pages, `E0-T7`), `favicon.ico`, `materiały/`, `zdjecia/qr.png` |
 | `opinie/` | `availability.json`, `opinie.json` z synchronizacji; strona importuje je przy buildzie (`E1-D6`) |
 | `tests/e2e/` | Testy Playwright (`npm run test:e2e`, `E1-T40`) |
 
@@ -115,7 +115,7 @@ Sekcja „Gdzie co jest” na początku pliku.
 
 ## Hosting i dostęp
 
-- Hosting: GitHub Pages w publicznym repo `matpra23/Morze_i_Plaza` (API 2026-11-30: `visibility: public`), domena własna `morzeiplaza.com` (`D3`). Źródło publikacji: GitHub Actions (`build_type=workflow`), domena w ustawieniach Pages ustawiona przez API (`cname=morzeiplaza.com`). 2026-11-30 źródło było od 18:21 do 20:12 UTC „Deploy from a branch” (`build_type: legacy`) po zapisie domeny w UI; przywrócone przez API (`E0-T7`, pułapka 7). Plik `CNAME` w katalogu głównym repo (commit `cfd885f`) zostaje, przy `build_type: workflow` jest ignorowany i dubluje `public/CNAME`.
+- Hosting: GitHub Pages w publicznym repo `matpra23/Morze_i_Plaza` (API 2026-11-30: `visibility: public`), domena własna `morzeiplaza.com` (`D3`). Źródło publikacji: GitHub Actions (`build_type=workflow`), domena w ustawieniach Pages ustawiona przez API (`cname=morzeiplaza.com`). 2026-11-30 źródło było od 18:21 do 20:12 UTC „Deploy from a branch” (`build_type: legacy`) po zapisie domeny w UI; przywrócone przez API (`E0-T7`, pułapka 7). Pliki `CNAME` (`public/CNAME` i główny z commitu `cfd885f`) zostają, ale przy źródle GitHub Actions GitHub Pages je ignoruje (`E0-T7`).
 - DNS: w home.pl, serwery nazw home.pl (`dns.home.pl`, `dns2.home.pl`, `dns3.home.pl`); rekordy: 4 x A dla `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) i CNAME `www` -> `matpra23.github.io`; bez Cloudflare (`D4`).
 - HTTPS: certyfikat Let's Encrypt wydaje i odnawia GitHub; `www` i `http` przekierowują 301 na `https://morzeiplaza.com/`.
 - Lokalny `.env` i `tmp/` są w `.gitignore`.
