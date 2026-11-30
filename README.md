@@ -115,7 +115,7 @@ Sekcja „Gdzie co jest” na początku pliku.
 
 ## Hosting i dostęp
 
-- Hosting: GitHub Pages w prywatnym repo `matpra23/Morze_i_Plaza` (źródło publikacji: GitHub Actions, `build_type=workflow`), domena własna `morzeiplaza.com` z `public/CNAME` (`D3`).
+- Hosting: GitHub Pages w publicznym repo `matpra23/Morze_i_Plaza` (API 2026-11-30: `visibility: public`), domena własna `morzeiplaza.com` (`D3`). Źródło publikacji od 2026-11-30: „Deploy from a branch” (`build_type: legacy`, source `main` `/`), wcześniej GitHub Actions (`build_type=workflow`); przełączył je GitHub przy zapisie domeny w Settings → Pages podczas naprawy publikacji (`E0-T7`). Domena jest w `public/CNAME` i w pliku `CNAME` w katalogu głównym repo (dodany przez GitHub w commicie `cfd885f`, dubluje `public/CNAME`).
 - DNS: w home.pl, serwery nazw home.pl (`dns.home.pl`, `dns2.home.pl`, `dns3.home.pl`); rekordy: 4 x A dla `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) i CNAME `www` -> `matpra23.github.io`; bez Cloudflare (`D4`).
 - HTTPS: certyfikat Let's Encrypt wydaje i odnawia GitHub; `www` i `http` przekierowują 301 na `https://morzeiplaza.com/`.
 - Lokalny `.env` i `tmp/` są w `.gitignore`.
@@ -125,12 +125,13 @@ Sekcja „Gdzie co jest” na początku pliku.
 
 - Workflow `.github/workflows/pages.yml` startuje przy pushu na `main`, po workflow „Sync Booking.com Data (Calendars & Reviews)” (`workflow_run`, tylko conclusion `success`, `E0-D2`) i ręcznie. Job `build` na `ubuntu-latest` (Node 24): `npm ci`, `npm run build`, upload `dist`; job `deploy`: `actions/deploy-pages`.
 - Ręczne wdrożenie: w lokalnym folderze `GH_TOKEN=$(gh auth token -u matpra23) gh workflow run pages.yml`.
-- Z pushów wdraża tylko push na `main` (także merge PR na GitHubie). Push na inną gałąź i commit z `[skip ci]` niczego nie wdrażają. Commit tylko dokumentacji kończ `[skip ci]`.
+- Z pushów `pages.yml` wdraża tylko push na `main` (także merge PR na GitHubie). Push na inną gałąź i commit z `[skip ci]` nie uruchamiają `pages.yml`. Commit tylko dokumentacji kończ `[skip ci]`.
+- Przy `build_type: legacy` (od 2026-11-30, `E0-T7`) każdy push na `main` uruchamia też dynamiczny workflow `pages-build-deployment`: Jekyll na katalogu głównym repo. Udany build opublikowałby wyrenderowany README zamiast strony Astro; run `46483339726` padł („YOUR SITE COULD NOT BE BUILT”). Czy `[skip ci]` go wstrzymuje, nie sprawdzono.
 - Komendy `gh` w lokalnym folderze wymagają prefiksu `GH_TOKEN=$(gh auth token -u matpra23)`, bo aktywne konto `office-worker-sbs` dostaje `HTTP 404` na tym repo.
 
 ## Pułapki
 
-1. Publicznie serwowany jest tylko build Astro (`dist`), a nie całe repo; plik pod stałym adresem musi leżeć w `public/`.
+1. Publicznie serwowany jest tylko build Astro (`dist`), a nie całe repo; plik pod stałym adresem musi leżeć w `public/`. Przy `build_type: legacy` udany build `pages-build-deployment` podmieniłby to na wyrenderowane repo (sekcja „Wdrożenie”, `E0-T7`).
 2. Commity synchronizacji mają `[skip ci]`, dlatego `pages.yml` ma osobny trigger `workflow_run` (`E0-D2`).
 3. Na komputerze dev push działa przez token `matpra23` z `gh auth token -u matpra23`. Wylogowanie `matpra23` z `gh` zepsuje push i fetch; przełączanie aktywnego konta `gh` na nie nie wpływa.
 4. Każdy `<Picture>` z `astro:assets` musi mieć `fallbackFormat="webp"`. Bez tego Astro robi zapasowy `<img>` w PNG w pełnej rozdzielczości oryginału (pliki do 17 MB, katalog `_astro` 201 MB zamiast 19 MB) (`E1-D8`).
